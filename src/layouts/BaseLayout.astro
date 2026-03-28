@@ -1,0 +1,59 @@
+---
+import "../styles/global.css";
+
+type Frontmatter = {
+  title?: string;
+  description?: string;
+};
+
+const {
+  title: directTitle,
+  description: directDescription,
+  frontmatter,
+} = Astro.props as {
+  title?: string;
+  description?: string;
+  frontmatter?: Frontmatter;
+};
+
+const title =
+  frontmatter?.title ??
+  directTitle ??
+  "Erythreia";
+
+const description =
+  frontmatter?.description ??
+  directDescription ??
+  "Public surface for Erythreia products";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <div class="container">
+      <header class="site-header">
+        <div class="eyebrow">Erythreia public surface</div>
+        <nav class="nav">
+          <a href="/">Home</a>
+          <a href="/payout-close/">Payout Close</a>
+          <a href="/payout-close/support/">Support</a>
+          <a href="/payout-close/privacy-policy/">Privacy Policy</a>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="footer">
+        Erythreia · Contact:
+        <a href="mailto:erythreia@proton.me">erythreia@proton.me</a>
+      </footer>
+    </div>
+  </body>
+</html>
