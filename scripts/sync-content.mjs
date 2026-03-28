@@ -18,6 +18,10 @@ const products = {
         title: "Payout Close Data Retention and Handling Standard",
         description: "Data retention and handling standard for the Payout Close Shopify app.",
       },
+      "merchant-agreement.md": {
+        title: "Payout Close Merchant Agreement",
+        description: "Merchant agreement for the Payout Close Shopify app.",
+      },
     },
   },
 };
