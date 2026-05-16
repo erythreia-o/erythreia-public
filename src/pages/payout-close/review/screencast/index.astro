@@ -1,0 +1,135 @@
+---
+const videoUrl = "/payout-close/review/screencast/payout-close-shopify-app-demo.mp4";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payout Close App Store Screencast</title>
+    <meta
+      name="description"
+      content="Screencast demo for Shopify App Store review of the Payout Close Shopify app."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1020;
+        --panel: #111827;
+        --text: #f9fafb;
+        --muted: #a7b0be;
+        --line: #283244;
+        --accent: #93c5fd;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 20% 0%, rgba(59, 130, 246, 0.22), transparent 34%),
+          linear-gradient(180deg, #0b1020, #0f172a);
+        color: var(--text);
+      }
+
+      main {
+        width: min(100%, 1120px);
+        margin: 0 auto;
+        padding: 48px 20px 72px;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 760;
+        margin-bottom: 12px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 1.05;
+        margin: 0 0 14px;
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.6;
+        max-width: 760px;
+      }
+
+      .video-shell {
+        margin-top: 32px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+      }
+
+      video {
+        display: block;
+        width: 100%;
+        border-radius: 16px;
+        background: black;
+      }
+
+      .links {
+        margin-top: 20px;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .note {
+        margin-top: 22px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <div class="eyebrow">Shopify App Store Review</div>
+      <h1>Payout Close App Store Screencast</h1>
+      <p>
+        This screencast shows the Payout Close Shopify app opening inside the
+        Shopify admin, live-store empty state, sanitized demo data, payout
+        exports, pending transactions, and file downloads.
+      </p>
+
+      <div class="video-shell">
+        <video controls playsinline preload="metadata">
+          <source src={videoUrl} type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="links">
+        <a href={videoUrl}>Open direct MP4 file</a>
+        <a href="/payout-close/">Payout Close public page</a>
+      </div>
+
+      <p class="note">
+        This page is intentionally unlisted and provided for Shopify App Store
+        review. The video uses sanitized demo data and does not contain real
+        customer or payment data.
+      </p>
+    </main>
+  </body>
+</html>
