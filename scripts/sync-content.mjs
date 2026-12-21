@@ -11,16 +11,16 @@ const products = {
         description: "Privacy Policy for the Payout Close Shopify app.",
       },
       "merchant-data-handling-notice.md": {
-        title: "Payout Close Merchant Data Handling Notice",
-        description: "Merchant-facing data handling notice for the Payout Close Shopify app.",
+        title: "Payout Close Data Handling Summary",
+        description: "A concise data-handling summary for merchants using Payout Close.",
       },
       "data-retention-standard.md": {
-        title: "Payout Close Data Retention and Handling Standard",
-        description: "Data retention and handling standard for the Payout Close Shopify app.",
+        title: "Payout Close Data Retention Notice",
+        description: "Data retention information for merchants using Payout Close.",
       },
       "merchant-agreement.md": {
-        title: "Payout Close Merchant Agreement",
-        description: "Merchant agreement for the Payout Close Shopify app.",
+        title: "Payout Close Terms of Use",
+        description: "Terms of Use for the Payout Close Shopify app.",
       },
     },
   },

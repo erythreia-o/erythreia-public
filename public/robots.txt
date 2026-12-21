@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://erythreia.pages.dev/sitemap.xml

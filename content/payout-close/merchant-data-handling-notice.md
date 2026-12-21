@@ -1,74 +1,43 @@
-# Payout Close Merchant Data Handling Notice
+# Payout Close Data Handling Summary
 
-Effective date: March 28, 2026
+**Last updated:** December 21, 2026
 
-This Merchant Data Handling Notice describes how Erythreia processes merchant data and protected customer data in connection with the Payout Close Shopify app.
+This summary explains the data practices most relevant to merchants using Payout Close. The [Privacy Policy](/payout-close/privacy-policy/) provides the complete notice.
 
-## 1. Purpose
+## Data used to provide the app
 
-Payout Close processes limited Shopify data strictly to provide payout reconciliation and merchant-downloadable payout close outputs.
+Payout Close processes only the Shopify data needed to authenticate the merchant, reconcile Shopify Payments payouts, explain exceptions, and generate requested exports. This includes shop identifiers, app sessions, payout and balance-transaction data, and associated order identifiers and names when Shopify returns them.
 
-## 2. Data categories
+Payout Close is designed not to request customer names, customer email addresses, phone numbers, or billing and shipping addresses.
 
-Payout Close may process the following categories of data made available through Shopify:
+## How data is used
 
-- shop identifiers and shop domain
-- order identifiers, order references, order timestamps, and order-linked financial values
-- refund identifiers, refund timestamps, refund transaction values, and refund-related transaction metadata
-- Shopify Payments payout identifiers, payout statuses, payout issue dates, payout summaries, and payout financial values
-- balance transaction data, including amounts, fees, net values, transaction types, and payout associations
-- app session data required for authentication and operation
-- mandatory compliance webhook events and app lifecycle webhook events
+Data is used to:
 
-Payout Close is designed not to request or depend on the following protected customer fields:
+- operate the embedded Shopify app
+- match payouts with their contributing transactions
+- identify exceptions and pending items
+- generate the Close Pack and individual exports
+- record limited pseudonymous reliability counters
+- provide support and meet Shopify compliance requirements
 
-- name
-- email
-- phone
-- shipping address
-- billing address
+Merchant data is not sold, used for unrelated advertising, or used to profile customers across stores.
 
-## 3. Permitted use
+## Storage
 
-Erythreia processes the above data solely to:
+- App sessions are encrypted before storage.
+- Operational metrics use a one-way HMAC-derived shop identifier and contain no financial values or raw transaction contents.
+- Close Packs and individual exports are generated on demand and are not persistently stored by Payout Close after delivery.
+- The app does not maintain a separate copy of the merchant's orders, payouts, or customer database.
 
-- authenticate the merchant and operate the app
-- reconcile payouts against charges, refunds, transfers, and related order-linked transactions
-- generate merchant-downloadable outputs such as `summary.json`, `payout-rollup.csv`, and `pending-transactions.csv`
-- provide merchant-requested troubleshooting or operational support
-- maintain service integrity, logging, and security
-- comply with applicable law, Shopify platform requirements, and mandatory compliance webhook obligations
+## Providers
 
-Erythreia does not use this data for unrelated advertising, resale, or cross-merchant profiling.
+Payout Close relies on Shopify for authentication and APIs, Cloudflare for hosting and database infrastructure, and Proton for support email.
 
-## 4. Disclosure
+## Merchant responsibility
 
-Erythreia may disclose data only to service providers that are reasonably necessary to operate Payout Close, including hosting, database, logging, monitoring, and support providers, and only subject to confidentiality and data protection obligations.
+Downloaded files may contain the merchant's financial and order-reference information. Merchants are responsible for reviewing them and storing or sharing them securely. Payout Close provides reconciliation evidence, not accounting, tax, or legal advice.
 
-## 5. Retention
+## Contact
 
-Erythreia applies retention periods so personal data is not kept longer than needed for the above purposes.
-
-The operating standard is:
-
-- app session records are retained only as long as required for app operation and a limited post-uninstall or inactivity period
-- generated outputs are generated on demand and are not persistently stored by default after delivery
-- temporary diagnostic captures are retained only for the period reasonably necessary to investigate or validate a merchant-authorized issue, and are then deleted or sanitized
-- support records are retained only for a limited support/compliance period
-- legal or compliance records are retained only as long as reasonably necessary for those obligations
-
-## 6. Security
-
-Erythreia uses encryption in transit, encryption at rest for production systems used to store personal data, least-privilege access controls, and role-limited access to reduce unauthorized access risks.
-
-## 7. Merchant responsibility
-
-The merchant remains responsible for determining whether the app is suitable for the merchant’s business and legal obligations. By installing and using Payout Close, the merchant authorizes Erythreia to process the limited categories of data described in this notice for the stated purposes.
-
-## 8. Contact
-
-For questions about this notice or Payout Close data handling, contact:
-
-Erythreia  
-erythreia@proton.me  
-mailto:erythreia@proton.me
+For a data-handling question, contact **erythreia@proton.me**. Do not send customer personal data, passwords, secrets, or complete financial files by email unless support specifically requests a narrowly scoped, redacted item.

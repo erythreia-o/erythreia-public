@@ -1,137 +1,79 @@
 ---
 layout: ../../layouts/BaseLayout.astro
-title: "Payout Close Merchant Agreement"
-description: "Merchant agreement for the Payout Close Shopify app."
+title: "Payout Close Terms of Use"
+description: "Terms of Use for the Payout Close Shopify app."
 ---
 
-# Payout Close Merchant Agreement
+# Payout Close Terms of Use
 
-Effective date: March 28, 2026  
-Last updated: March 28, 2026
+**Effective date:** December 21, 2026  
+**Last updated:** December 21, 2026
 
-This Merchant Agreement (“Agreement”) is between **Erythreia** (“Developer”, “we”, “us”, or “our”) and the merchant installing or using the **Payout Close** Shopify app (“Merchant”, “you”, or “your”).
+These Terms of Use ("Terms") govern use of the Payout Close Shopify app. Payout Close is operated by Erythreia ("we", "us", or "our"). By installing or using the app, the merchant ("you") agrees to these Terms.
 
-By installing, accessing, or using Payout Close, you agree to this Agreement.
+## 1. Service
 
-## 1. Scope
+Payout Close is a read-only reconciliation tool for Shopify Payments payouts. It can classify payouts, explain deterministic exceptions, identify pending items, and generate a Close Pack and individual export files.
 
-Payout Close is a Shopify app designed to reconcile Shopify Payments payouts and generate merchant-downloadable payout close outputs, including files such as:
+Payout Close does not initiate, modify, release, or cancel payouts. It does not edit orders or payment records.
 
-- `summary.json`
-- `payout-rollup.csv`
-- `pending-transactions.csv`
+## 2. Authority to use the app
 
-This Agreement governs your use of the app and Erythreia’s access to and processing of Merchant Data made available through Shopify for the operation of the app.
+You represent that you are authorized to install and use Payout Close for the relevant Shopify store and to access the store information made available to the app.
 
-## 2. Developer responsibility
+## 3. Merchant responsibilities
 
-Erythreia is solely responsible for Payout Close, including:
+You are responsible for:
 
-- its development
-- its operation
-- its maintenance
-- its support
-- its handling of Merchant Data in connection with the app
+- reviewing reconciliation results and downloaded files before relying on them
+- deciding whether the app and its outputs are appropriate for your business
+- protecting downloaded files and restricting access to authorized people
+- maintaining accurate Shopify account and payment information
+- complying with the accounting, tax, legal, and record-keeping requirements that apply to your business
 
-Except where Shopify expressly states otherwise, **Shopify is not responsible for Payout Close**, cannot guarantee support for the app, and is not liable for faults in the app or harm resulting from its installation or use.
+## 4. No professional advice
 
-## 3. Merchant authorization
+Payout Close provides reconciliation information and supporting files. It does not provide accounting, tax, legal, audit, or financial advice. A status such as "Reconciled" means that the data available to the app satisfied the app's deterministic checks; it is not an audit opinion or a guarantee that the merchant's books are complete.
 
-By installing Payout Close through Shopify’s consent flow, you authorize Erythreia to access and process the Merchant Data strictly necessary to provide the app’s services to your store.
+## 5. Availability and changes
 
-You represent that you have authority to install and use the app for the relevant Shopify store.
+We aim to keep Payout Close available and reliable, but uninterrupted or error-free operation is not guaranteed. Shopify or another provider may change or limit the data, APIs, or services on which the app depends.
 
-## 4. Merchant Data accessed by the app
+We may update, restrict, suspend, or discontinue features when reasonably necessary for security, compliance, maintenance, provider changes, or product operation. Where practical, material changes will be communicated through the app, the listing, or another appropriate channel.
 
-Depending on the app’s configuration and features, Payout Close may access and process the following categories of Merchant Data made available through Shopify:
+## 6. Fees
 
-- shop identifiers and shop domain
-- order identifiers, references, timestamps, and order-linked financial data
-- refund identifiers, refund timestamps, refund-linked transaction data
-- order transaction identifiers, types, statuses, timestamps, amounts, fees, and net values
-- Shopify Payments payout identifiers, statuses, issue dates, summaries, amounts, fees, and net values
-- balance transaction data and payout associations
-- app session data needed for authentication and operation
-- webhook payloads required for app functionality or legal/privacy compliance
+Any charge for Payout Close will be disclosed through Shopify before the merchant accepts it. Unless Shopify presents and the merchant accepts a charge, no separate app fee is due under these Terms.
 
-Payout Close is intentionally designed **not** to request or rely on direct protected customer identity fields such as:
+## 7. Data and privacy
 
-- name
-- email
-- phone
-- billing address
-- shipping address
+Our data practices are described in the [Privacy Policy](/payout-close/privacy-policy/), [Data Handling Summary](/payout-close/merchant-data-handling-notice/), and [Data Retention Notice](/payout-close/data-retention-standard/).
 
-unless and until a future feature makes that strictly necessary and the relevant disclosures and permissions are updated first.
+You should not send passwords, API keys, customer personal data, complete financial files, or unredacted screenshots to support unless a narrowly scoped item is specifically requested.
 
-## 5. Permitted use of Merchant Data
+## 8. Third-party services
 
-Erythreia will use Merchant Data only to:
+Payout Close depends on Shopify and Cloudflare services. Your use of Shopify remains governed by your agreements with Shopify. We are responsible for Payout Close; Shopify does not provide support for the app unless Shopify expressly states otherwise.
 
-- authenticate merchants and operate the app
-- reconcile Shopify Payments payouts
-- identify payout-linked and not-yet-linked transactions
-- generate merchant-downloadable payout close outputs
-- troubleshoot, support, and maintain the app
-- protect app integrity and security
-- comply with applicable law, Shopify requirements, and mandatory compliance webhook obligations
+## 9. Disclaimer
 
-Erythreia will not use Merchant Data for unrelated advertising, resale, or cross-merchant profiling.
+To the maximum extent permitted by law, Payout Close is provided on an "as is" and "as available" basis. We do not warrant that every payout, transaction, exception, or downloaded file will be complete or error-free, particularly where Shopify data is delayed, unavailable, incomplete, or changed.
 
-## 6. Disclosure to third parties
+## 10. Limitation of liability
 
-Erythreia may disclose Merchant Data only to service providers reasonably necessary to operate Payout Close, such as hosting, database, logging, monitoring, analytics-limited operational tooling, and support providers, and only under appropriate confidentiality and data protection obligations.
+To the maximum extent permitted by law, Erythreia will not be liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for loss of profits, revenue, goodwill, data, or business opportunity arising from use of Payout Close.
 
-Erythreia may also disclose Merchant Data when required by law or to protect the rights, security, or integrity of the app, merchants, customers, or Shopify.
+Nothing in these Terms excludes liability that cannot lawfully be excluded or limited.
 
-## 7. Privacy and data handling
+## 11. Termination
 
-Erythreia’s privacy and data handling practices are described in the following documents, which form part of the overall merchant-facing data handling framework for the app:
+You may stop using Payout Close at any time by uninstalling it from your Shopify store. We may suspend or terminate access when reasonably necessary for security, abuse prevention, legal compliance, provider requirements, or discontinuation of the service.
 
-- [Privacy Policy](/payout-close/privacy-policy/)
-- [Merchant Data Handling Notice](/payout-close/merchant-data-handling-notice/)
-- [Data Retention and Handling Standard](/payout-close/data-retention-standard/)
+## 12. Changes to these Terms
 
-## 8. Security and retention
+We may update these Terms from time to time. The "Last updated" date identifies the current version. Continued use after an update takes effect constitutes acceptance of the updated Terms where permitted by law.
 
-Erythreia applies data minimization, retention limits, access controls, and security safeguards appropriate to the app’s processing model.
-
-Merchant Data is retained only for as long as reasonably necessary to provide the app, support merchants, maintain security, and comply with legal obligations.
-
-## 9. Fees and billing
-
-Unless otherwise stated through Shopify’s billing flow or a future pricing page, Payout Close is not billed separately under this Agreement.
-
-If paid billing is introduced in the future, charges will be disclosed through the applicable Shopify billing flow before activation.
-
-## 10. Term and termination
-
-This Agreement starts when you install or use Payout Close and continues until terminated.
-
-You may terminate this Agreement at any time by uninstalling the app from your Shopify store.
-
-Erythreia may suspend or terminate access to the app where reasonably necessary for maintenance, security, abuse prevention, legal compliance, or product discontinuation.
-
-## 11. No exclusivity
-
-This Agreement does not create exclusivity. It does not restrict your ability to use competing products or services, nor does it restrict your ability to conduct business freely, except as required to prevent unauthorized use of Erythreia’s confidential information or misuse of the app.
-
-## 12. Disclaimer
-
-To the maximum extent permitted by law, Payout Close is provided on an “as is” and “as available” basis. Erythreia does not guarantee uninterrupted availability, perfect accuracy, or fitness for a particular legal, accounting, or tax purpose. You remain responsible for reviewing outputs before relying on them in your business or accounting workflow.
-
-## 13. Limitation of liability
-
-To the maximum extent permitted by law, Erythreia will not be liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for loss of profits, revenue, goodwill, data, or business opportunity arising from use of the app.
-
-Nothing in this Agreement excludes liability that cannot lawfully be excluded.
-
-## 14. Changes
-
-Erythreia may update this Agreement from time to time. Material updates will be reflected by updating the “Last updated” date. Continued use of the app after an update takes effect constitutes acceptance of the updated Agreement.
-
-## 15. Contact
+## 13. Contact
 
 Erythreia  
-erythreia@proton.me  
-mailto:erythreia@proton.me
+**erythreia@proton.me**

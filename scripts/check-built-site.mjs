@@ -1,0 +1,124 @@
+import { access, readFile } from "node:fs/promises";
+import path from "node:path";
+
+const root = process.cwd();
+const dist = path.join(root, "dist");
+const findings = [];
+
+const pages = new Map([
+  ["index.html", "Close payouts with confidence."],
+  ["payout-close/index.html", "One place to review and close Shopify Payments payouts."],
+  ["payout-close/support/index.html", "Get help with Payout Close."],
+  ["payout-close/privacy-policy/index.html", "Payout Close Privacy Policy"],
+  ["payout-close/merchant-data-handling-notice/index.html", "Payout Close Data Handling Summary"],
+  ["payout-close/data-retention-standard/index.html", "Payout Close Data Retention Notice"],
+  ["payout-close/merchant-agreement/index.html", "Payout Close Terms of Use"],
+  ["404.html", "Page not found."],
+]);
+
+const bannedPhrases = [
+  "erythreia public surface",
+  "future monetizable product",
+  "future products",
+  "this repo is intentionally reusable",
+  "public-facing operational documentation",
+  "shopify app store review",
+  "app store screencast",
+];
+
+async function exists(relativePath) {
+  try {
+    await access(path.join(dist, relativePath));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function routeTarget(href) {
+  const clean = href.split(/[?#]/, 1)[0];
+  if (clean === "/") return "index.html";
+  if (clean.endsWith("/")) return `${clean.slice(1)}index.html`;
+  return clean.slice(1);
+}
+
+for (const [relativePath, expected] of pages) {
+  if (!(await exists(relativePath))) {
+    findings.push(`${relativePath}: missing generated page`);
+    continue;
+  }
+
+  const html = await readFile(path.join(dist, relativePath), "utf8");
+  const lower = html.toLowerCase();
+
+  if (!html.includes(expected)) {
+    findings.push(`${relativePath}: missing expected rendered copy: ${JSON.stringify(expected)}`);
+  }
+  if (!html.includes('<meta name="description"')) {
+    findings.push(`${relativePath}: missing meta description`);
+  }
+  if (!html.includes('<link rel="canonical"')) {
+    findings.push(`${relativePath}: missing canonical link`);
+  }
+
+  for (const phrase of bannedPhrases) {
+    if (lower.includes(phrase)) {
+      findings.push(`${relativePath}: rendered banned copy: ${JSON.stringify(phrase)}`);
+    }
+  }
+
+  for (const match of html.matchAll(/href="(\/[^"#]*)"/g)) {
+    const href = match[1];
+    const target = routeTarget(href);
+    if (!(await exists(target))) {
+      findings.push(`${relativePath}: broken internal link ${href} -> ${target}`);
+    }
+  }
+}
+
+for (const relativePath of [
+  "_headers",
+  "_redirects",
+  "robots.txt",
+  "sitemap.xml",
+]) {
+  if (!(await exists(relativePath))) findings.push(`${relativePath}: missing generated public file`);
+}
+
+for (const relativePath of [
+  "payout-close/review/screencast/index.html",
+  "payout-close/review/screencast/payout-close-shopify-app-demo.mp4",
+]) {
+  if (await exists(relativePath)) findings.push(`${relativePath}: obsolete review asset was published`);
+}
+
+if (await exists("_headers")) {
+  const headers = await readFile(path.join(dist, "_headers"), "utf8");
+  for (const required of [
+    "Content-Security-Policy:",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Referrer-Policy:",
+  ]) {
+    if (!headers.includes(required)) findings.push(`_headers: missing ${required}`);
+  }
+}
+
+if (await exists("_redirects")) {
+  const redirects = await readFile(path.join(dist, "_redirects"), "utf8");
+  for (const source of [
+    "/payout-close/review/screencast ",
+    "/payout-close/review/screencast/ ",
+    "/payout-close/review/screencast/payout-close-shopify-app-demo.mp4 ",
+  ]) {
+    if (!redirects.includes(source)) findings.push(`_redirects: missing redirect for ${source.trim()}`);
+  }
+}
+
+if (findings.length) {
+  console.error("Generated-site validation failed:");
+  for (const finding of findings) console.error(`- ${finding}`);
+  process.exit(1);
+}
+
+console.log(`Generated-site validation passed for ${pages.size} HTML pages.`);
