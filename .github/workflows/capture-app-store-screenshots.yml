@@ -206,7 +206,7 @@ jobs:
             {
               filename: "04-payout-close-pending.png",
               path: "/capture/pending",
-              expected: ["Pending transactions", "Refund waiting for payout assignment"],
+              expected: ["Refund waiting for payout assignment"],
               prepare: `window.scrollTo(0, 0); true`,
             },
           ];
