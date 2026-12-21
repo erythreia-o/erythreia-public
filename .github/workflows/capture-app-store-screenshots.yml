@@ -126,8 +126,51 @@ jobs:
             return result.result.value;
           }
 
+          async function openNeedsReviewDetails() {
+            const { nodes } = await send("DOM.getFlattenedDocument", { depth: -1, pierce: true });
+            const candidates = [];
+            for (const node of nodes.filter(item => item.nodeName === "SUMMARY" && item.backendNodeId)) {
+              const { object } = await send("DOM.resolveNode", { backendNodeId: node.backendNodeId });
+              if (!object?.objectId) continue;
+              const inspected = await send("Runtime.callFunctionOn", {
+                objectId: object.objectId,
+                functionDeclaration: `function () {
+                  const details = this.parentElement;
+                  const card = details?.closest('.merchantListCard') || details?.parentElement || details;
+                  return { label: this.textContent || '', text: card?.innerText || '' };
+                }`,
+                returnByValue: true,
+              });
+              const value = inspected.result?.value;
+              if (value?.label?.includes("Full payout breakdown")) {
+                candidates.push({ objectId: object.objectId, ...value });
+              }
+            }
+            const selected =
+              candidates.find(candidate => candidate.text.includes("Needs review")) ||
+              candidates[1] ||
+              candidates[0];
+            if (!selected) return false;
+            const opened = await send("Runtime.callFunctionOn", {
+              objectId: selected.objectId,
+              functionDeclaration: `function () {
+                const details = this.parentElement;
+                if (!details) return false;
+                details.open = true;
+                const target = details.closest('.merchantListCard') || details;
+                target.scrollIntoView({ block: 'start', inline: 'nearest' });
+                window.scrollBy(0, -16);
+                return details.open;
+              }`,
+              returnByValue: true,
+              userGesture: true,
+            });
+            return opened.result?.value === true;
+          }
+
           await send("Page.enable");
           await send("Runtime.enable");
+          await send("DOM.enable");
           await send("Emulation.setDeviceMetricsOverride", {
             width: 1600,
             height: 900,
@@ -152,16 +195,7 @@ jobs:
               filename: "02-payout-close-breakdown.png",
               path: "/capture/overview",
               expected: ["Needs review", "Full payout breakdown"],
-              prepare: `(() => {
-                const cards = [...document.querySelectorAll('article')];
-                const card = cards.find(node => node.innerText.includes('Needs review'));
-                const details = card?.querySelector('details');
-                if (!card || !details) return false;
-                details.open = true;
-                card.scrollIntoView({ block: 'start', inline: 'nearest' });
-                window.scrollBy(0, -16);
-                return true;
-              })()`,
+              prepare: "breakdown",
             },
             {
               filename: "03-payout-close-exports.png",
@@ -191,7 +225,9 @@ jobs:
               for (const expected of capture.expected) {
                 if (!text.includes(expected)) throw new Error(`${capture.filename}: missing ${expected}`);
               }
-              const prepared = await evaluate(capture.prepare);
+              const prepared = capture.prepare === "breakdown"
+                ? await openNeedsReviewDetails()
+                : await evaluate(capture.prepare);
               if (!prepared) throw new Error(`${capture.filename}: could not prepare the intended view`);
               await delay(500);
               const shot = await send("Page.captureScreenshot", {
