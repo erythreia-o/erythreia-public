@@ -4,10 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run sync:content && npm run check:public && astro build",
+    "build": "npm run sync:content && npm run check:public && astro build && npm run check:built-site",
     "preview": "astro preview",
     "sync:content": "node scripts/sync-content.mjs",
-    "check:public": "node scripts/check-public-content.mjs"
+    "check:public": "node scripts/check-public-content.mjs",
+    "check:built-site": "node scripts/check-built-site.mjs"
   },
   "devDependencies": {
     "astro": "^6.1.1"
