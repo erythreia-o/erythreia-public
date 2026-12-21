@@ -2,30 +2,70 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 <BaseLayout
-  title="Payout Close Support — Erythreia"
-  description="Support page for the Payout Close Shopify app."
+  title="Payout Close support"
+  description="Support and troubleshooting guidance for the Payout Close Shopify app."
 >
-  <section class="grid">
-    <div class="card">
-      <h1>Payout Close Support</h1>
-      <p>
-        For support, privacy, or operational questions about Payout Close, contact:
-      </p>
-      <p>
-        <a href="mailto:erythreia@proton.me">erythreia@proton.me</a>
-      </p>
-      <p class="muted">
-        Include your shop domain, a concise description of the issue, and any relevant
-        payout or reconciliation context.
-      </p>
+  <section class="hero compact">
+    <p class="kicker">Support</p>
+    <h1>Get help with Payout Close.</h1>
+    <p class="lede">
+      Send a concise description of the problem and the minimum information
+      needed to reproduce it.
+    </p>
+    <div class="actions">
+      <a
+        class="button primary"
+        href="mailto:erythreia@proton.me?subject=Payout%20Close%20support"
+      >
+        Email support
+      </a>
     </div>
+  </section>
 
-    <div class="card">
-      <h2>Legal documents</h2>
-      <p><a href="/payout-close/privacy-policy/">Privacy Policy</a></p>
-      <p><a href="/payout-close/merchant-data-handling-notice/">Merchant Data Handling Notice</a></p>
-      <p><a href="/payout-close/data-retention-standard/">Data Retention Standard</a></p>
-      <p><a href="/payout-close/merchant-agreement/">Merchant Agreement</a></p>
+  <section class="section" aria-labelledby="include-heading">
+    <div class="grid two">
+      <article class="card">
+        <h2 id="include-heading">Include</h2>
+        <ul class="clean-list">
+          <li>Your <code>myshopify.com</code> store domain</li>
+          <li>The page or action that failed</li>
+          <li>The date, time, and time zone</li>
+          <li>The exact message shown on screen</li>
+          <li>A redacted screenshot, when useful</li>
+        </ul>
+      </article>
+
+      <article class="card warning">
+        <h2>Do not send</h2>
+        <ul class="clean-list">
+          <li>Passwords, API keys, access tokens, or client secrets</li>
+          <li>Customer names, emails, phone numbers, or addresses</li>
+          <li>Complete Close Packs, bank statements, or unredacted financial files</li>
+          <li>Screenshots containing customer or payment information</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice">
+    <h2>Before attaching a file</h2>
+    <p>
+      Describe the issue first. Support will ask for a narrowly scoped, redacted
+      file only when it is necessary to investigate the problem. Payout Close
+      support will never ask for your Shopify password or a secret key.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="legal-heading">
+    <div class="section-heading">
+      <p class="kicker">Policies</p>
+      <h2 id="legal-heading">Privacy and terms</h2>
+    </div>
+    <div class="link-list">
+      <a href="/payout-close/privacy-policy/">Privacy Policy</a>
+      <a href="/payout-close/merchant-data-handling-notice/">Data Handling Summary</a>
+      <a href="/payout-close/data-retention-standard/">Data Retention Notice</a>
+      <a href="/payout-close/merchant-agreement/">Terms of Use</a>
     </div>
   </section>
 </BaseLayout>

@@ -1,17 +1,18 @@
-# Erythreia Public Surface
+# Payout Close public site
 
-This repository is the shared public surface for Erythreia products.
+Public product, support, privacy, and terms pages for the Payout Close Shopify app.
 
-Purpose:
-- host privacy policies
-- host support pages
-- host merchant-facing data handling notices
-- host future changelogs, docs, and public product pages
+The site is built with Astro and deployed to Cloudflare Pages. It contains no production credentials or merchant data.
 
-Structure rule:
-- one product = one folder under content/
-- example: content/payout-close/
+## Local development
 
-Publishing target:
-- Cloudflare Pages with Git integration
-- one reusable public site for multiple projects
+```bash
+npm ci
+npm run dev
+```
+
+## Production build
+
+```bash
+npm run build
+```

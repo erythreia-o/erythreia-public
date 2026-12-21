@@ -1,79 +1,35 @@
 ---
 layout: ../../layouts/BaseLayout.astro
-title: "Payout Close Data Retention and Handling Standard"
-description: "Data retention and handling standard for the Payout Close Shopify app."
+title: "Payout Close Data Retention Notice"
+description: "Data retention information for merchants using Payout Close."
 ---
 
-# Payout Close Data Retention and Handling Standard
+# Payout Close Data Retention Notice
 
-Version: 1.0  
-Effective date: March 28, 2026  
-Owner: Erythreia
+**Last updated:** December 21, 2026
 
-## 1. Objective
+Payout Close keeps information only for as long as it is needed to operate the app, provide support, protect the service, or meet legal and Shopify platform requirements.
 
-This standard defines the minimum operational rules for retaining, deleting, sanitizing, and securing personal data and protected customer data used by Payout Close.
+## App sessions
 
-## 2. Core rules
+Encrypted app session records are retained while they are needed to authenticate the merchant and operate Payout Close. We delete sessions when Shopify notifies us that the app was uninstalled or that the shop must be redacted.
 
-1. Process only the minimum data required for payout reconciliation and merchant-deliverable close outputs.
-2. Do not request or store name, email, phone, or address fields unless a separately reviewed feature makes them strictly necessary.
-3. Keep production data and development/test data separate.
-4. Do not commit raw live merchant captures to Git-tracked paths intended for long-term retention.
-5. Use sanitized or synthetic fixtures for long-lived automated tests wherever feasible.
-6. Encrypt production data in transit and at rest.
-7. Restrict access to personal data to authorized personnel only.
+## Operational metrics
 
-## 3. Retention schedule
+Payout Close stores limited event counters under a one-way HMAC-derived shop identifier. The counters contain no raw shop domain, merchant email, customer data, payout values, currencies, order data, transaction contents, or downloaded files. We delete these counters when Shopify sends a shop-redaction request.
 
-### 3.1 App session records
-- Retain while required for app operation.
-- Delete after uninstall or after a limited inactive period, unless longer retention is strictly required for security or legal reasons.
+## Generated files
 
-### 3.2 Generated payout outputs
-- Generate on demand.
-- Do not persist by default after delivery to the merchant.
-- If temporary storage or caching is necessary, delete promptly after successful delivery or operational expiry.
+Close Packs and individual exports are created in memory on demand. Payout Close does not persist their contents after delivering the response to the merchant.
 
-### 3.3 Temporary diagnostic captures
-- Allowed only when reasonably necessary for merchant-authorized support, debugging, validation, or reconciliation investigation.
-- Store only the minimum subset required to investigate the issue.
-- Delete or sanitize within **30 days** of capture, and sooner when no longer needed.
-- Never keep temporary captures indefinitely.
+## Support correspondence
 
-### 3.4 Test fixtures
-- Long-lived fixtures must be sanitized or synthetic.
-- Direct production/live merchant data must not remain in long-lived test fixtures without explicit documented necessity and a defined sanitization plan.
+Support emails and related records are retained only as long as reasonably necessary to resolve the request, preserve an appropriate support history, protect the service, or meet legal obligations. Merchants should avoid sending unnecessary sensitive information.
 
-### 3.5 Support records
-- Retain only as long as reasonably necessary to resolve the issue, maintain support history, or comply with legal obligations.
-- Standard target retention: **24 months maximum**, unless a shorter period is sufficient.
+## Provider logs
 
-### 3.6 Compliance and legal records
-- Retain only for as long as reasonably necessary to document legal compliance, security actions, or dispute handling.
+Cloudflare and other service providers may retain security, request, and operational logs according to their service settings and policies.
 
-## 4. Deletion and sanitization requirements
+## Requests
 
-When data reaches the end of its retention period, one of the following actions must occur:
-
-- delete it permanently
-- anonymize it so it can no longer reasonably identify or relate to a person
-- sanitize it for test use by removing or replacing live identifiers and reducing the data to the minimum structure needed for testing
-
-## 5. Security requirements
-
-- Use TLS or equivalent encryption for data in transit.
-- Use infrastructure with encryption at rest for production data stores.
-- Apply least-privilege access.
-- Restrict access to authorized personnel.
-- Keep logs sufficient to investigate access and security events.
-
-## 6. Review
-
-This standard must be reviewed whenever:
-
-- the app begins processing additional protected customer fields
-- a new storage system is introduced
-- a new support/debug workflow stores merchant data
-- Shopify requirements materially change
-- a security or privacy incident occurs
+For a retention or deletion question, contact **erythreia@proton.me** and identify the relevant `myshopify.com` domain. Do not include passwords, secrets, customer personal data, or complete financial files.
