@@ -1,0 +1,160 @@
+.guide {
+  width: min(100%, var(--content));
+  margin: 0 auto;
+}
+
+.guide .hero {
+  width: 100%;
+}
+
+.guide section {
+  margin-top: 56px;
+  scroll-margin-top: 24px;
+}
+
+.guide h2 {
+  margin: 0 0 18px;
+  font-size: clamp(1.7rem, 4vw, 2.45rem);
+}
+
+.guide h3 {
+  margin: 0;
+}
+
+.guide p,
+.guide li {
+  font-size: 1rem;
+}
+
+.article-meta {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.guide-toc {
+  margin-top: 28px;
+}
+
+.guide-toc h2 {
+  font-size: 1.35rem;
+}
+
+.guide-toc ol {
+  margin: 18px 0 0;
+  padding-left: 1.35rem;
+  columns: 2;
+  column-gap: 36px;
+}
+
+.guide-toc li {
+  break-inside: avoid;
+  margin-bottom: 8px;
+}
+
+.step-list {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: payout-step;
+}
+
+.step-list > li {
+  position: relative;
+  min-height: 76px;
+  padding: 24px 24px 24px 76px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(17, 24, 42, 0.72);
+  counter-increment: payout-step;
+}
+
+.step-list > li::before {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(168, 240, 207, 0.4);
+  border-radius: 50%;
+  color: var(--success);
+  content: counter(payout-step);
+  font-weight: 800;
+}
+
+.step-list p {
+  margin: 10px 0 0;
+}
+
+.check-list {
+  margin: 22px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  position: relative;
+  margin: 12px 0;
+  padding-left: 30px;
+}
+
+.check-list li::before {
+  position: absolute;
+  left: 0;
+  color: var(--success);
+  content: "✓";
+  font-weight: 900;
+}
+
+.source-note {
+  margin-top: 22px;
+  padding-left: 16px;
+  border-left: 3px solid var(--line);
+  font-size: 0.93rem;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-list details {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(17, 24, 42, 0.72);
+}
+
+.faq-list summary {
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.faq-list p {
+  margin: 14px 0 0;
+}
+
+.guide strong {
+  color: var(--text);
+}
+
+@media (max-width: 720px) {
+  .guide-toc ol {
+    columns: 1;
+  }
+
+  .step-list > li {
+    padding: 68px 20px 22px;
+  }
+
+  .step-list > li::before {
+    top: 20px;
+    left: 20px;
+  }
+}
