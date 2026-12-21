@@ -67,6 +67,8 @@ const requiredCopy = [
   ["src/pages/index.astro", "Close payouts with confidence."],
   ["src/pages/payout-close/support.astro", "Do not send"],
   ["src/pages/payout-close/privacy-policy.md", "Operational metrics"],
+  ["src/pages/guides/shopify-payments-payout-reconciliation.astro", "How to reconcile Shopify Payments payouts."],
+  ["src/pages/guides/shopify-payments-payout-reconciliation.astro", "Does Payout Close create accounting entries?"],
   ["src/layouts/BaseLayout.astro", "Payout Close is operated by Erythreia."],
 ];
 

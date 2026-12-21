@@ -8,6 +8,7 @@ const findings = [];
 const pages = new Map([
   ["index.html", "Close payouts with confidence."],
   ["payout-close/index.html", "One place to review and close Shopify Payments payouts."],
+  ["guides/shopify-payments-payout-reconciliation/index.html", "How to reconcile Shopify Payments payouts."],
   ["payout-close/support/index.html", "Get help with Payout Close."],
   ["payout-close/privacy-policy/index.html", "Payout Close Privacy Policy"],
   ["payout-close/merchant-data-handling-notice/index.html", "Payout Close Data Handling Summary"],
@@ -76,6 +77,21 @@ for (const [relativePath, expected] of pages) {
   }
 }
 
+const guidePath = "guides/shopify-payments-payout-reconciliation/index.html";
+if (await exists(guidePath)) {
+  const guide = await readFile(path.join(dist, guidePath), "utf8");
+  for (const expected of [
+    '"@type":"Article"',
+    '"@type":"FAQPage"',
+    "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details",
+    "https://apps.shopify.com/payout-close",
+  ]) {
+    if (!guide.includes(expected)) {
+      findings.push(`${guidePath}: missing guide metadata or source: ${JSON.stringify(expected)}`);
+    }
+  }
+}
+
 for (const relativePath of [
   "_headers",
   "_redirects",
@@ -112,6 +128,13 @@ if (await exists("_redirects")) {
     "/payout-close/review/screencast/payout-close-shopify-app-demo.mp4 ",
   ]) {
     if (!redirects.includes(source)) findings.push(`_redirects: missing redirect for ${source.trim()}`);
+  }
+}
+
+if (await exists("sitemap.xml")) {
+  const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
+  if (!sitemap.includes("/guides/shopify-payments-payout-reconciliation/")) {
+    findings.push("sitemap.xml: missing payout reconciliation guide");
   }
 }
 

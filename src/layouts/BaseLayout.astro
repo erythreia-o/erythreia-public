@@ -12,11 +12,13 @@ const {
   description: directDescription,
   frontmatter,
   robots: directRobots,
+  ogType: directOgType,
 } = Astro.props as {
   title?: string;
   description?: string;
   frontmatter?: Frontmatter;
   robots?: string;
+  ogType?: "website" | "article";
 };
 
 const title =
@@ -30,6 +32,7 @@ const description =
   "Reconcile Shopify Payments payouts and download a clear close pack.";
 
 const robots = directRobots ?? "index, follow";
+const ogType = directOgType ?? "website";
 const canonical = new URL(Astro.url.pathname, "https://erythreia.pages.dev").toString();
 ---
 <!doctype html>
@@ -43,7 +46,7 @@ const canonical = new URL(Astro.url.pathname, "https://erythreia.pages.dev").toS
     <meta name="theme-color" content="#0b1020" />
     <link rel="canonical" href={canonical} />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Payout Close" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -52,6 +55,8 @@ const canonical = new URL(Astro.url.pathname, "https://erythreia.pages.dev").toS
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -62,6 +67,7 @@ const canonical = new URL(Astro.url.pathname, "https://erythreia.pages.dev").toS
         <nav class="nav" aria-label="Primary navigation">
           <a href="/">Overview</a>
           <a href="/payout-close/">Product</a>
+          <a href="/guides/shopify-payments-payout-reconciliation/">Guide</a>
           <a href="/payout-close/support/">Support</a>
           <a href="/payout-close/privacy-policy/">Privacy</a>
           <a href="/payout-close/merchant-agreement/">Terms</a>

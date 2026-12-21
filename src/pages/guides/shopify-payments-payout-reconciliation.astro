@@ -1,0 +1,330 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/guide.css";
+
+const updated = "December 21, 2026";
+const canonical = "https://erythreia.pages.dev/guides/shopify-payments-payout-reconciliation/";
+
+const faq = [
+  {
+    question: "Why can a Shopify Payments payout be lower than sales for the same dates?",
+    answer:
+      "Sales reports and payouts measure different events. A payout can include fees, refunds, disputes, reserves, adjustments, and transactions captured on different dates. Reconcile the payout against its own balance transactions instead of comparing it directly with gross sales for the same calendar period.",
+  },
+  {
+    question: "Why can a refund appear in a later payout?",
+    answer:
+      "A refund affects the Shopify Payments balance when it is processed and settled. That can be later than the original sale, so the refund can reduce a different payout.",
+  },
+  {
+    question: "Is the Shopify Payments activity report the same as a payout export?",
+    answer:
+      "No. The activity report explains balance movement across a date range and payout currency. A payout export explains one payout or bank deposit and the transactions assigned to it.",
+  },
+  {
+    question: "Does Payout Close create accounting entries?",
+    answer:
+      "No. Payout Close provides reconciliation evidence and export files. Merchants and their accounting professionals remain responsible for reviewing the records and deciding how to post them.",
+  },
+];
+
+const structuredData = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "How to reconcile Shopify Payments payouts",
+    description:
+      "A practical workflow for matching Shopify Payments payouts to charges, refunds, fees, reserves, and adjustments.",
+    datePublished: "2026-12-21",
+    dateModified: "2026-12-21",
+    mainEntityOfPage: canonical,
+    author: {
+      "@type": "Organization",
+      name: "Payout Close",
+      url: "https://erythreia.pages.dev/",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Payout Close",
+      url: "https://erythreia.pages.dev/",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  },
+]);
+---
+<BaseLayout
+  title="How to reconcile Shopify Payments payouts"
+  description="A practical workflow for matching Shopify Payments payouts to charges, refunds, fees, reserves, and adjustments."
+  ogType="article"
+>
+  <script slot="head" type="application/ld+json" set:html={structuredData}></script>
+
+  <article class="guide">
+    <header class="hero compact">
+      <p class="kicker">Practical guide</p>
+      <h1>How to reconcile Shopify Payments payouts.</h1>
+      <p class="lede">
+        Match a specific payout to the Shopify Payments activity that created it,
+        isolate what still needs review, and keep a clean record for month-end close.
+      </p>
+      <p class="article-meta">Updated {updated} · Written for Shopify Payments merchants</p>
+    </header>
+
+    <nav class="notice guide-toc" aria-labelledby="guide-contents">
+      <h2 id="guide-contents">In this guide</h2>
+      <ol>
+        <li><a href="#records">Choose the right Shopify record</a></li>
+        <li><a href="#workflow">Use a five-step payout workflow</a></li>
+        <li><a href="#differences">Investigate common differences</a></li>
+        <li><a href="#definition">Define when a payout is actually reconciled</a></li>
+        <li><a href="#payout-close">Use Payout Close without replacing your accounting review</a></li>
+      </ol>
+    </nav>
+
+    <section id="records">
+      <p class="kicker">Start correctly</p>
+      <h2>Choose the record that matches the question.</h2>
+      <p>
+        Three Shopify views can contain related numbers, but they answer different
+        questions. Treating them as interchangeable is a common source of false
+        differences.
+      </p>
+
+      <div class="grid three">
+        <article class="card">
+          <h3>Payout details</h3>
+          <p>
+            Use the payout details when you need to explain one deposit sent to the
+            bank. Review its payout ID, status, amount, currency, bank reference, and
+            assigned transactions.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Payments activity report</h3>
+          <p>
+            Use the Shopify Payments activity report for balance movement across a
+            date range and payout currency, including gross activity, fees, payouts,
+            and ending balance.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Finance and sales reports</h3>
+          <p>
+            Use these for order and sales reporting. Their totals and timing can
+            differ from payout activity because revenue and payment settlement are
+            not the same event.
+          </p>
+        </article>
+      </div>
+
+      <p class="source-note">
+        Shopify's own guidance distinguishes specific-payout review from period-level
+        balance reporting. See
+        <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details">
+          payout details and exports
+        </a>
+        and the
+        <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payouts-activity-report">
+          Shopify Payments activity report
+        </a>.
+      </p>
+    </section>
+
+    <section id="workflow">
+      <p class="kicker">The close workflow</p>
+      <h2>Reconcile one payout in five steps.</h2>
+
+      <ol class="step-list">
+        <li>
+          <h3>Confirm the payout is final enough to close</h3>
+          <p>
+            Record the payout ID, issue date, status, currency, amount, and bank
+            reference when available. Keep scheduled or in-transit payouts separate
+            from paid payouts because their final amount can still change.
+          </p>
+        </li>
+        <li>
+          <h3>Collect every transaction assigned to the payout</h3>
+          <p>
+            Include charges, refunds, fees, disputes and other adjustments, advances,
+            reserved funds, retried payouts, credits, and the payout transfer when
+            Shopify returns them. Preserve each signed amount and its currency.
+          </p>
+        </li>
+        <li>
+          <h3>Recalculate the signed net exactly</h3>
+          <p>
+            Add the signed net value of every contributing balance transaction in the
+            payout currency. Compare the exact result with the payout amount. Do not
+            round intermediate values or combine currencies.
+          </p>
+        </li>
+        <li>
+          <h3>Separate pending and unassigned activity</h3>
+          <p>
+            A captured charge or refund can exist before Shopify assigns it to a
+            payout. Keep those items in a pending list rather than forcing them into
+            the payout being closed.
+          </p>
+        </li>
+        <li>
+          <h3>Document exceptions before handoff</h3>
+          <p>
+            For every difference, keep the payout ID, transaction ID, amount,
+            currency, reason, and next factual check. Save the payout summary,
+            contributing transactions, pending items, and exception list together.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="differences">
+      <p class="kicker">Troubleshooting</p>
+      <h2>Common reasons a payout does not match an expected amount.</h2>
+
+      <div class="grid two">
+        <article class="card">
+          <h3>Refunds and disputes settle later</h3>
+          <p>
+            A refund or chargeback can affect a payout after the original sale was
+            paid out. Compare the transaction's settlement activity, not only the
+            order date.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Reserves and holds move funds without creating new sales</h3>
+          <p>
+            Reserved funds can be withheld and later released. Treat the hold and
+            release as balance movements, not revenue.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Adjustments combine several causes</h3>
+          <p>
+            Adjustments can include dispute activity, failed refunds, credits,
+            repayments, and other balance events. Review the underlying transaction
+            type instead of accepting one unexplained total.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Failed payouts can be retried</h3>
+          <p>
+            A later payout can include an amount added or deducted for a previous
+            failed payout. Keep the retry linked to both payout records.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Payout timing and bank timing differ</h3>
+          <p>
+            The payout date is when Shopify sends funds. The bank can need additional
+            business days to post the deposit, so a missing bank line is not
+            automatically a payout calculation error.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Date ranges and currencies can be inconsistent</h3>
+          <p>
+            Confirm that every comparison uses the same payout currency and the
+            intended date basis. A period report, an order report, and a bank
+            statement can legitimately cover different timing.
+          </p>
+        </article>
+      </div>
+
+      <p class="source-note">
+        Shopify documents refunds, chargebacks, reserves, adjustments, retried
+        payouts, multiple payout currencies, and bank processing time as factors that
+        affect payout details and timing. See
+        <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/lower-or-missing-payouts">
+          lower or missing payouts
+        </a>.
+      </p>
+    </section>
+
+    <section id="definition">
+      <p class="kicker">A defensible result</p>
+      <h2>Define “reconciled” narrowly.</h2>
+      <p>
+        A payout should be marked reconciled only when all of the following are true:
+      </p>
+      <ul class="check-list">
+        <li>The payout is paid or otherwise final for the close being performed.</li>
+        <li>All contributing transaction pages were retrieved without truncation.</li>
+        <li>Amounts are valid decimal values in one coherent payout currency.</li>
+        <li>The exact signed transaction net equals the payout amount.</li>
+        <li>The payout transfer, when represented separately, offsets the payout.</li>
+        <li>The transaction rollup agrees with the payout summary returned by Shopify.</li>
+        <li>No unknown transaction type or unresolved blocking exception remains.</li>
+      </ul>
+      <p>
+        If any condition fails, use <strong>Needs review</strong> rather than
+        forcing a match. If the payout is scheduled or in transit, use
+        <strong>Preview only</strong>.
+      </p>
+    </section>
+
+    <section id="payout-close">
+      <p class="kicker">Using Payout Close</p>
+      <h2>Turn the review into one close package.</h2>
+      <p>
+        Payout Close is a read-only Shopify app that applies the workflow above to
+        the payout and balance-transaction data available through Shopify. It uses
+        exact decimal arithmetic, identifies deterministic exceptions, keeps pending
+        activity separate, and generates one Close Pack containing:
+      </p>
+      <div class="file-list" role="list">
+        <code role="listitem">README.txt</code>
+        <code role="listitem">summary.json</code>
+        <code role="listitem">payout-rollup.csv</code>
+        <code role="listitem">payout-transactions.csv</code>
+        <code role="listitem">exceptions.csv</code>
+        <code role="listitem">pending-transactions.csv</code>
+      </div>
+      <p>
+        The app does not connect to a bank, edit Shopify records, or create
+        accounting entries. Its files are reconciliation evidence for merchant
+        review and accountant handoff.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="https://apps.shopify.com/payout-close">
+          View Payout Close on the Shopify App Store
+        </a>
+        <a class="button secondary" href="/payout-close/">See the product details</a>
+      </div>
+    </section>
+
+    <section id="faq">
+      <p class="kicker">FAQ</p>
+      <h2>Questions merchants commonly ask.</h2>
+      <div class="faq-list">
+        {faq.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="notice">
+      <h2>Scope and responsibility</h2>
+      <p>
+        This guide explains a reconciliation workflow. It is not accounting, tax,
+        legal, audit, or financial advice. Shopify can change its reports, APIs, and
+        payout behavior. Review current Shopify documentation and involve a qualified
+        professional when required for your business.
+      </p>
+    </section>
+  </article>
+</BaseLayout>
