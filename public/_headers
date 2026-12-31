@@ -5,3 +5,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
+
+/payout-close/payout-close-sample.xlsx
+  Content-Disposition: attachment; filename="payout-close-sample.xlsx"
+  X-Robots-Tag: noindex

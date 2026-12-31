@@ -1,0 +1,70 @@
+<figure class="bank-example" id="sample">
+  <figcaption>
+    <strong>Bank check</strong>
+    <span>Sample · March 2026</span>
+  </figcaption>
+  <div class="sheet">
+    <table aria-label="Three sample payouts in euros, by issue date in March">
+      <thead>
+        <tr><th scope="col">Date</th><th scope="col">Expected</th><th scope="col">Bank</th><th scope="col">Difference</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">2 Mar</th><td>742.15</td><td>742.15</td><td class="match">0.00</td></tr>
+        <tr><th scope="row">5 Mar</th><td>1,109.06</td><td>1,107.56</td><td class="gap">−1.50</td></tr>
+        <tr><th scope="row">9 Mar</th><td>−26.50</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p>EUR · The 5 March deposit is €1.50 short. The 9 March debit is still unchecked.</p>
+  </div>
+  <p class="try">
+    In the sample, enter <strong>−26.50</strong> in the blue cell <strong>D6</strong>
+    on the Bank check sheet. The difference in E6 should be zero.
+  </p>
+  <a class="button secondary" href="/payout-close/payout-close-sample.xlsx" download>
+    Download Excel sample (.xlsx)
+  </a>
+  <small>Fictional data · No sign-up or installation</small>
+</figure>
+
+<style>
+  .bank-example {
+    margin: 0;
+    min-width: 0;
+    background: #0c1527;
+    border: 1px solid #354969;
+    border-radius: 20px;
+    padding: clamp(14px, 2vw, 24px);
+    scroll-margin-top: 24px;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  figcaption strong { font-size: 1.18rem; }
+  figcaption span, small { font-size: .83rem; color: #b6c6de; }
+  .sheet { background: #f9fbff; color: #162642; border-radius: 10px; }
+  table { display: table; font-size: clamp(.78rem, 1.24vw, .96rem); font-variant-numeric: tabular-nums; }
+  td, th { text-align: right; min-width: 0; border-color: #d7dfed; padding: 13px 6px; }
+  th:first-child { text-align: left; padding-left: 12px; }
+  :is(th,td):last-child { padding-right: 12px; }
+  thead th { color: #465877; font-size: .92em; }
+  tbody th { font-weight: 500; }
+  td:nth-child(3) { color: #114f9f; background: #e9f2ff; }
+  .gap { background: #fff0cd; color: #8d4006; font-weight: 800; }
+  .match { background: #dcf6ec; color: #0c6249; font-weight: 800; }
+  .sheet p { color: #364d6d; margin: 0; padding: 12px; font-size: .86rem; line-height: 1.45; }
+  .try { color: #d7dfeb; margin: 16px 0; font-size: .94rem; line-height: 1.55; }
+  .bank-example .button { width: 100%; text-align: center; padding: 10px; border-color: #617899; }
+  .bank-example .button:hover { background: #21334e; }
+  small { display: block; text-align: center; margin-top: 10px; }
+  @media (max-width: 420px) {
+    table { font-size: clamp(.72rem, 3.34vw, .84rem); }
+    td, th { padding: 12px 3px; }
+    th:first-child { padding-left: 6px; }
+    :is(th,td):last-child { padding-right: 6px; }
+  }
+</style>
