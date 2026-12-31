@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/guide.css";
 
-const updated = "December 21, 2026";
+const updated = "December 31, 2026";
 const canonical = "https://erythreia.pages.dev/guides/shopify-payments-payout-reconciliation/";
 
 const faq = [
@@ -36,7 +36,7 @@ const structuredData = JSON.stringify([
     description:
       "A practical workflow for matching Shopify Payments payouts to charges, refunds, fees, reserves, and adjustments.",
     datePublished: "2026-12-21",
-    dateModified: "2026-12-21",
+    dateModified: "2026-12-31",
     mainEntityOfPage: canonical,
     author: {
       "@type": "Organization",
@@ -88,7 +88,8 @@ const structuredData = JSON.stringify([
         <li><a href="#workflow">Use a five-step payout workflow</a></li>
         <li><a href="#differences">Investigate common differences</a></li>
         <li><a href="#definition">Define when a payout is actually reconciled</a></li>
-        <li><a href="#payout-close">Use Payout Close without replacing your accounting review</a></li>
+        <li><a href="#bank-check">Check a bank deposit in Excel</a></li>
+        <li><a href="#payout-close">Export the supporting files</a></li>
       </ol>
     </nav>
 
@@ -274,14 +275,39 @@ const structuredData = JSON.stringify([
       </p>
     </section>
 
+    <section id="bank-check">
+      <p class="kicker">Worked example</p>
+      <h2>Check a bank deposit in Excel.</h2>
+      <p>
+        The Shopify transactions add up to €1,109.06. The bank statement shows
+        €1,107.56. Subtract the expected payout from the bank amount and you
+        get −€1.50. The payout balances within Shopify, but the bank amount
+        is €1.50 short.
+      </p>
+      <p>
+        Check the trace ID, currency and posting date before drawing a conclusion.
+        Leave an unmatched bank amount blank until you find the entry.
+        A zero would mean you confirmed that the amount was zero.
+      </p>
+      <p>
+        <a href="/payout-close/payout-close-sample.xlsx" download>Download the sample Excel workbook</a>
+        and open <strong>Bank check</strong>. Rows 4 and 5 show a match and a
+        difference. For the sample debit in row 6, enter −26.50 in D6 and
+        check that E6 shows zero. All amounts in this example are fictional.
+      </p>
+      <p>
+        <a href="/payout-close/#plans">Compare Free and Pro</a> to see which
+        payouts you can include in a workbook for your own store.
+      </p>
+    </section>
+
     <section id="payout-close">
       <p class="kicker">Using Payout Close</p>
-      <h2>Turn the review into one close package.</h2>
+      <h2>Export the supporting files.</h2>
       <p>
-        Payout Close is a read-only Shopify app that applies the workflow above to
-        the payout and balance-transaction data available through Shopify. It uses
-        exact decimal arithmetic, identifies deterministic exceptions, keeps pending
-        activity separate, and generates one Close Pack containing:
+        The free plan checks payout totals against the transactions Shopify
+        assigns to each payout. It flags differences and keeps pending activity
+        separate. Download these six files together in a Close Pack.
       </p>
       <div class="file-list" role="list">
         <code role="listitem">README.txt</code>

@@ -40,7 +40,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <ul class="clean-list">
           <li>Passwords, API keys, access tokens, or client secrets</li>
           <li>Customer names, emails, phone numbers, or addresses</li>
-          <li>Complete Close Packs, bank statements, or unredacted financial files</li>
+          <li>Close Packs, completed workbooks, bank statements or unredacted financial files</li>
           <li>Screenshots containing customer or payment information</li>
         </ul>
       </article>
@@ -54,6 +54,32 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       file only when it is necessary to investigate the problem. Payout Close
       support will never ask for your Shopify password or a secret key.
     </p>
+  </section>
+
+  <section class="section" aria-labelledby="workbook-heading">
+    <div class="section-heading">
+      <h2 id="workbook-heading">Monthly bank check</h2>
+    </div>
+    <div class="grid two">
+      <article class="card">
+        <h3>Why is a month missing?</h3>
+        <p>
+          Use the payout issue month in UTC. Check for a paid, reconciled payout
+          without test transactions. Select <strong>Refresh</strong> after its status
+          changes. A subscription cannot override the
+          <a href="/payout-close/#plans">history limits</a>.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Why is the difference blank?</h3>
+        <p>
+          Type the signed amount from your bank statement in the blue cell on
+          <strong>Bank check</strong>. Leave it blank if you have not found a
+          corresponding entry. Use the <a href="/payout-close/#sample">sample workbook</a>
+          to test the calculation without sharing financial data.
+        </p>
+      </article>
+    </div>
   </section>
 
   <section class="section" aria-labelledby="legal-heading">

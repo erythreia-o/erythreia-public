@@ -1,67 +1,54 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import BankCheck from "../components/BankCheck.astro";
+import "../styles/product.css";
 ---
 <BaseLayout
-  title="Payout Close — Shopify payout reconciliation"
-  description="Reconcile Shopify Payments payouts, understand exceptions, and download one clear close pack."
+  title="Payout Close — Shopify Payments payout reconciliation"
+  description="Trace fees, refunds and adjustments behind Shopify Payments payouts. Export a free Close Pack or try a sample Excel workbook for checking bank deposits."
 >
-  <section class="hero">
-    <p class="kicker">Shopify Payments reconciliation</p>
-    <h1>Close payouts with confidence.</h1>
-    <p class="lede">
-      Match each Shopify Payments payout to its charges, fees, refunds, reserves,
-      and adjustments. Understand what needs review, then download one clear
-      Close Pack for your records or accountant.
-    </p>
-    <div class="actions">
-      <a class="button primary" href="https://apps.shopify.com/payout-close">
-        View on the Shopify App Store
-      </a>
-      <a class="button secondary" href="/payout-close/support/">Get support</a>
+  <section class="hero product-hero">
+    <div>
+      <p class="kicker">Shopify Payments reconciliation</p>
+      <h1>Close payouts with confidence.</h1>
+      <p class="lede">
+        See how charges, fees and refunds add up to each payout.
+        Download the supporting files for free. With Pro, check the amounts
+        against your bank statement in Excel.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="https://apps.shopify.com/payout-close">Start free on Shopify</a>
+        <a class="text-link" href="/payout-close/#plans">Compare plans →</a>
+      </div>
+      <p class="fine-print">
+        Read-only access to Shopify. Enter bank amounts in the workbook.
+        No bank connection or statement upload.
+      </p>
     </div>
-    <p class="fine-print">
-      Read-only. Runs inside Shopify. No accounting integration required.
-    </p>
+    <BankCheck />
   </section>
 
   <section class="section" aria-labelledby="workflow-heading">
     <div class="section-heading">
-      <p class="kicker">A focused close workflow</p>
-      <h2 id="workflow-heading">Know what ties, what does not, and why.</h2>
+      <p class="kicker">From payout to bank statement</p>
+      <h2 id="workflow-heading">What do you need to check?</h2>
     </div>
-
     <div class="grid three">
       <article class="card">
-        <h3>Reconcile</h3>
-        <p>
-          Compare payout totals with the Shopify Payments transactions that
-          contribute to them, using exact decimal arithmetic.
-        </p>
+        <h3>Why is my payout lower than sales?</h3>
+        <p>Review the fees, refunds, reserves and adjustments Shopify assigned to the payout.</p>
+        <a href="/guides/shopify-payments-payout-reconciliation/#differences">Investigate a difference</a>
       </article>
-
       <article class="card">
-        <h3>Review exceptions</h3>
-        <p>
-          See clear reasons for unmatched amounts, pending refunds, currency
-          conflicts, or incomplete data.
-        </p>
+        <h3>What can I send my bookkeeper?</h3>
+        <p>Share one ZIP with payout totals, transaction details, exceptions and pending items.</p>
+        <a href="/payout-close/#close-pack">See the six free files</a>
       </article>
-
       <article class="card">
-        <h3>Download the evidence</h3>
-        <p>
-          Export one Close Pack with payout, transaction, exception, and pending
-          item files.
-        </p>
+        <h3>Did the right amount reach my bank?</h3>
+        <p>Compare the amount on your statement with each eligible payout. Keep currencies separate.</p>
+        <a href="/payout-close/#plans">Check whether Pro fits</a>
       </article>
     </div>
-  </section>
-
-  <section class="callout">
-    <div>
-      <p class="kicker">Built for a narrow job</p>
-      <h2>Finish the payout review without building a new accounting stack.</h2>
-    </div>
-    <a class="text-link" href="/payout-close/">See how Payout Close works →</a>
   </section>
 </BaseLayout>

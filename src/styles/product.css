@@ -1,0 +1,27 @@
+.product-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(400px, .99fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  padding: clamp(22px, 4vw, 50px);
+}
+.product-hero h1 { font-size: clamp(2.1rem, 4.25vw, 3.55rem); text-wrap: balance; }
+.product-hero .lede { font-size: clamp(1.02rem, 1.6vw, 1.16rem); margin-top: 20px; }
+.product-hero .button { padding: 10px 15px; text-align: center; }
+.product-hero .actions { margin-top: 22px; align-items: center; gap: 12px 20px; }
+.plans { scroll-margin-top: 24px; }
+.plans h3 { font-size: 1.6rem; }
+.plans .pro { border-color: #6a968c; background: linear-gradient(140deg, #132c32, #101a2b 82%); }
+.plans .plan-price { color: var(--text); font-weight: 700; margin: 12px 0; }
+.plans strong { color: var(--text); }
+.plans .notice { margin-top: 18px; }
+@media (max-width: 900px) {
+  .product-hero { grid-template-columns: 1fr; }
+  .product-hero h1 { max-width: 620px; font-size: clamp(2rem, 7vw, 3rem); }
+}
+@media (max-width: 560px) {
+  .product-hero { padding: 24px 12px 12px; }
+  .product-hero > div { padding: 0 7px; }
+  .product-hero .actions { justify-content: center; }
+  .product-hero .text-link { padding: 6px 0; }
+}

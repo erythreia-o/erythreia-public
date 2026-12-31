@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -7,7 +8,7 @@ const findings = [];
 
 const pages = new Map([
   ["index.html", "Close payouts with confidence."],
-  ["payout-close/index.html", "One place to review and close Shopify Payments payouts."],
+  ["payout-close/index.html", "Check Shopify payouts against your bank statement."],
   ["guides/shopify-payments-payout-reconciliation/index.html", "How to reconcile Shopify Payments payouts."],
   ["payout-close/support/index.html", "Get help with Payout Close."],
   ["payout-close/privacy-policy/index.html", "Payout Close Privacy Policy"],
@@ -135,6 +136,31 @@ if (await exists("sitemap.xml")) {
   const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
   if (!sitemap.includes("/guides/shopify-payments-payout-reconciliation/")) {
     findings.push("sitemap.xml: missing payout reconciliation guide");
+  }
+}
+
+const sample = "payout-close/payout-close-sample.xlsx";
+if (!(await exists(sample))) {
+  findings.push("Missing sample workbook");
+} else {
+  // Pin the reviewed synthetic file. Only replace it with a verified sample export.
+  const hash = createHash("sha256").update(await readFile(path.join(dist, sample))).digest("hex");
+  if (hash !== "6d0bb79179ebd1c077d35a8f24dd83dee240d2baaa61f20b6e2cf0ecf300e8f4") {
+    findings.push("Sample workbook differs from the verified fictional example");
+  }
+}
+
+for (const page of ["index.html", "payout-close/index.html", guidePath]) {
+  if (!(await exists(page))) continue;
+  const html = await readFile(path.join(dist, page), "utf8");
+  const required = ['href="/' + sample + '"', 'href="https://apps.shopify.com/payout-close"'];
+  if (page === "payout-close/index.html") {
+    required.push('id="plans"', 'id="sample"', 'id="close-pack"', "14-day free trial", "$19 USD", "500 payouts and 2,000 transactions");
+  } else {
+    required.push('href="/payout-close/#plans"');
+  }
+  for (const value of required) {
+    if (!html.includes(value)) findings.push(page + ": missing " + value);
   }
 }
 
