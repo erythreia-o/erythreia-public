@@ -64,7 +64,7 @@ for (const relativePath of removedReviewAssets) {
 }
 
 const requiredCopy = [
-  ["src/pages/index.astro", "Close payouts with confidence."],
+  ["src/pages/index.astro", "What went into this payout?"],
   ["src/pages/payout-close/support.astro", "Do not send"],
   ["src/pages/payout-close/privacy-policy.md", "Operational metrics"],
   ["src/pages/guides/shopify-payments-payout-reconciliation.astro", "How to reconcile Shopify Payments payouts."],
