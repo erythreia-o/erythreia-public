@@ -254,24 +254,24 @@ const structuredData = JSON.stringify([
     </section>
 
     <section id="definition">
-      <p class="kicker">A defensible result</p>
-      <h2>Define “reconciled” narrowly.</h2>
+      <p class="kicker">Payout status</p>
+      <h2>What does “Reconciled” mean?</h2>
       <p>
         A payout should be marked reconciled only when all of the following are true:
       </p>
       <ul class="check-list">
-        <li>The payout is paid or otherwise final for the close being performed.</li>
+        <li>Shopify marks the payout as paid and none of its transactions are tests.</li>
         <li>All contributing transaction pages were retrieved without truncation.</li>
         <li>Amounts are valid decimal values in one coherent payout currency.</li>
         <li>The exact signed transaction net equals the payout amount.</li>
-        <li>The payout transfer, when represented separately, offsets the payout.</li>
+        <li>The transfer offsets the payout. The signed amount agrees with the transfer direction.</li>
         <li>The transaction rollup agrees with the payout summary returned by Shopify.</li>
         <li>No unknown transaction type or unresolved blocking exception remains.</li>
       </ul>
       <p>
-        If any condition fails, use <strong>Needs review</strong> rather than
-        forcing a match. If the payout is scheduled or in transit, use
-        <strong>Preview only</strong>.
+        A paid payout with an unresolved discrepancy needs review. Scheduled or
+        in-transit payouts are previews. Failed and canceled payouts stay out of
+        bank totals. You still need to verify the bank entry for a reconciled payout.
       </p>
     </section>
 
@@ -292,8 +292,11 @@ const structuredData = JSON.stringify([
       <p>
         <a href="/payout-close/payout-close-sample.xlsx" download>Download the sample Excel workbook</a>
         and open <strong>Bank check</strong>. Rows 4 and 5 show a match and a
-        difference. For the sample debit in row 6, enter −26.50 in D6 and
-        check that E6 shows zero. All amounts in this example are fictional.
+        difference. For the sample debit in row 6, enter <strong>-26.50</strong> in D6
+        and check that E6 shows zero. Use your local decimal separator.
+        <strong>Summary</strong> should now show two equal amounts, one difference
+        and one outstanding check for EUR. The two USD payouts remain unchecked.
+        All amounts in this example are fictional.
       </p>
       <p>
         <a href="/payout-close/#plans">Compare Free and Pro</a> to see which

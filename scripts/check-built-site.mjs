@@ -7,7 +7,7 @@ const dist = path.join(root, "dist");
 const findings = [];
 
 const pages = new Map([
-  ["index.html", "Close payouts with confidence."],
+  ["index.html", "What went into this payout?"],
   ["payout-close/index.html", "Check Shopify payouts against your bank statement."],
   ["guides/shopify-payments-payout-reconciliation/index.html", "How to reconcile Shopify Payments payouts."],
   ["payout-close/support/index.html", "Get help with Payout Close."],
@@ -145,7 +145,7 @@ if (!(await exists(sample))) {
 } else {
   // Pin the reviewed synthetic file. Only replace it with a verified sample export.
   const hash = createHash("sha256").update(await readFile(path.join(dist, sample))).digest("hex");
-  if (hash !== "6d0bb79179ebd1c077d35a8f24dd83dee240d2baaa61f20b6e2cf0ecf300e8f4") {
+  if (hash !== "f086b439e2c238b9489e362b765b37d892f0f83990eaae95c7859a11637efc21") {
     findings.push("Sample workbook differs from the verified fictional example");
   }
 }
