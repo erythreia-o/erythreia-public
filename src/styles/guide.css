@@ -14,7 +14,7 @@
 
 .guide h2 {
   margin: 0 0 18px;
-  font-size: clamp(1.7rem, 4vw, 2.45rem);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
 }
 
 .guide h3 {
@@ -66,8 +66,8 @@
   min-height: 76px;
   padding: 24px 24px 24px 76px;
   border: 1px solid var(--line);
-  border-radius: 18px;
-  background: rgba(17, 24, 42, 0.72);
+  border-radius: 12px;
+  background: var(--surface);
   counter-increment: payout-step;
 }
 
@@ -79,7 +79,7 @@
   width: 34px;
   height: 34px;
   place-items: center;
-  border: 1px solid rgba(168, 240, 207, 0.4);
+  border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--success);
   content: counter(payout-step);
@@ -125,14 +125,14 @@
 .faq-list details {
   padding: 20px 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: rgba(17, 24, 42, 0.72);
+  border-radius: 12px;
+  background: var(--surface);
 }
 
 .faq-list summary {
   color: var(--text);
   cursor: pointer;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.45;
 }
 

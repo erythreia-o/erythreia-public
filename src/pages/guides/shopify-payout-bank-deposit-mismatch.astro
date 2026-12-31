@@ -1,4 +1,5 @@
 ---
+import BankWalkthrough from "../../components/BankWalkthrough.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/guide.css";
 
@@ -80,12 +81,7 @@ const structuredData = JSON.stringify({
       If it adds up and the transfer is missing, give your bank the reference from Shopify.</p>
     </section>
     <section>
-      <h2>Try a short deposit in Excel.</h2>
-      <a href="/payout-close/payout-close-pro-bank-check.png" aria-label="View the sample workbook image at full size">
-        <img src="/payout-close/payout-close-pro-bank-check.png" width="1600" height="900" loading="lazy"
-          style="width: 100%; height: auto; border-radius: 12px;"
-          alt="Payout Close Pro workbook showing a €1.50 deposit difference" />
-      </a>
+      <BankWalkthrough />
       <p>
         <a href="/payout-close/payout-close-sample.xlsx" download>Download the sample workbook (.xlsx)</a>
         and open <strong>Bank check</strong>. Row 5 shows €1,109.06 expected and

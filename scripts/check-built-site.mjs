@@ -144,7 +144,7 @@ if (await exists("sitemap.xml")) {
 
 const picture = "payout-close/payout-close-pro-bank-check.png";
 if (!(await exists(picture)) || createHash("sha256").update(await readFile(path.join(dist, picture))).digest("hex") !==
-    "f82559c0f4014497e15facbfe4baa231c949733b67375ad95fc3fa8bc4b213a9") {
+    "cad1c591c09e5ea64bd65e23307d6e05010b2feb17bebb87d57501c7e260fd6a") {
   findings.push("Missing or unexpected workbook example image");
 }
 const sample = "payout-close/payout-close-sample.xlsx";
@@ -166,6 +166,19 @@ for (const page of ["index.html", "payout-close/index.html", guidePath, bankGuid
     required.push('id="plans"', 'id="sample"', 'id="close-pack"', "14-day free trial", "$19 USD", "500 payouts and 2,000 transactions");
   } else {
     required.push('href="/payout-close/#plans"');
+  }
+  if (page !== guidePath) {
+    // Match the first three bank rows in the pinned synthetic workbook.
+    for (const values of [
+      ["2 Mar", "742.15", "742.15", "0.00"],
+      ["5 Mar", "1,109.06", "1,107.56", "−1.50"],
+      ["9 Mar", "−26.50", "—", "—"],
+    ]) {
+      const rows = [...html.matchAll(/<tr\b[^>]*>(.*?)<\/tr>/gs)];
+      if (!rows.some(([, row]) => row.replace(/<[^>]+>/g, " ").trim().replace(/\s+/g, " ") === values.join(" "))) {
+        findings.push(page + ": incorrect bank example on " + values[0]);
+      }
+    }
   }
   for (const value of required) {
     if (!html.includes(value)) findings.push(page + ": missing " + value);

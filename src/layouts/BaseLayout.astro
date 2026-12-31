@@ -35,7 +35,7 @@ const robots = directRobots ?? "index, follow";
 const ogType = directOgType ?? "website";
 const workbookPage = ["/", "/payout-close/", "/guides/shopify-payout-bank-deposit-mismatch/", "/guides/shopify-payments-payout-reconciliation/"].includes(Astro.url.pathname);
 const image = "https://erythreia.pages.dev/payout-close/payout-close-pro-bank-check.png";
-const imageAlt = "Payout Close Pro workbook showing a €1.50 deposit difference";
+const imageAlt = "Payout Close Pro compares a €1,109.06 payout with a €1,107.56 bank entry";
 const canonical = new URL(Astro.url.pathname, "https://erythreia.pages.dev").toString();
 ---
 <!doctype html>
@@ -46,7 +46,7 @@ const canonical = new URL(Astro.url.pathname, "https://erythreia.pages.dev").toS
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
-    <meta name="theme-color" content="#0b1020" />
+    <meta name="theme-color" content="#f7f9fc" />
     <link rel="canonical" href={canonical} />
 
     <meta property="og:type" content={ogType} />
@@ -78,12 +78,10 @@ const canonical = new URL(Astro.url.pathname, "https://erythreia.pages.dev").toS
       <header class="site-header">
         <a class="brand" href="/" aria-label="Payout Close home">Payout Close</a>
         <nav class="nav" aria-label="Primary navigation">
-          <a href="/">Overview</a>
-          <a href="/payout-close/">Product &amp; pricing</a>
-          <a href="/guides/shopify-payments-payout-reconciliation/">Guide</a>
-          <a href="/payout-close/support/">Support</a>
-          <a href="/payout-close/privacy-policy/">Privacy</a>
-          <a href="/payout-close/merchant-agreement/">Terms</a>
+          <a href="/" aria-current={Astro.url.pathname === "/" ? "page" : undefined}>Overview</a>
+          <a href="/payout-close/" aria-current={Astro.url.pathname === "/payout-close/" ? "page" : undefined}>Product &amp; pricing</a>
+          <a href="/guides/shopify-payments-payout-reconciliation/" aria-current={Astro.url.pathname === "/guides/shopify-payments-payout-reconciliation/" ? "page" : undefined}>Guide</a>
+          <a href="/payout-close/support/" aria-current={Astro.url.pathname === "/payout-close/support/" ? "page" : undefined}>Support</a>
         </nav>
       </header>
 
@@ -93,6 +91,8 @@ const canonical = new URL(Astro.url.pathname, "https://erythreia.pages.dev").toS
 
       <footer class="footer">
         <span>Payout Close is operated by Erythreia.</span>
+        <a href="/payout-close/privacy-policy/">Privacy</a>
+        <a href="/payout-close/merchant-agreement/">Terms</a>
         <a href="mailto:erythreia@proton.me">Contact support</a>
       </footer>
     </div>
