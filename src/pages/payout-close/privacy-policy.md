@@ -7,7 +7,7 @@ description: "Privacy Policy for the Payout Close Shopify app."
 # Payout Close Privacy Policy
 
 **Effective date:** December 21, 2026  
-**Last updated:** December 21, 2026
+**Last updated:** December 31, 2026
 
 This Privacy Policy explains how Erythreia ("Payout Close", "we", "us", or "our") processes information when a merchant installs, uses, or requests support for the Payout Close Shopify app.
 
@@ -23,6 +23,7 @@ To authenticate the merchant and operate the embedded app, we process:
 
 - Shopify shop identifiers and the shop's `myshopify.com` domain
 - app installation, scope-change, uninstall, and mandatory compliance webhook events
+- shop and app identifiers, subscription status and plan information from Shopify to check access to Pro
 - encrypted app session records and the access credentials Shopify issues to the app
 
 ### 2.2 Payout and transaction information
@@ -39,7 +40,7 @@ Payout Close is designed not to request customer names, customer email addresses
 
 ### 2.3 Operational metrics
 
-We record a limited set of server-side event counters to understand whether the app opens and whether key operations succeed or fail. These counters use a one-way HMAC-derived shop identifier. They do not contain the raw shop domain, merchant email, customer data, payout values, currencies, order data, transaction contents, or downloaded files.
+We count app openings, loading and export results, monthly workbook availability by plan, clicks on the link to view plans, and workbook generation results. For qualifying Close Packs we also record the first and most recent UTC day of generation. These counters use a one-way HMAC-derived shop identifier. They do not contain the raw shop domain, merchant email, customer data, payout values, currencies, order data, transaction contents, or downloaded files.
 
 ### 2.4 Support information
 
@@ -58,14 +59,16 @@ We use information only to:
 - explain reconciliation exceptions and pending items
 - generate the Close Pack and individual export files requested by the merchant
 - provide merchant-requested support
-- measure basic service reliability and investigate failures
+- check access to Pro, measure use of app features and investigate failures
 - protect the service and comply with Shopify platform, security, privacy, and legal requirements
 
 We do not sell personal data, use merchant data for unrelated advertising, or build cross-merchant customer profiles.
 
 ## 4. Generated files
 
-The Close Pack and individual exports are generated in memory in response to a merchant request. Payout Close does not persist the contents of those generated files after delivering the response.
+Bank amounts you enter in a downloaded workbook stay in your copy. Payout Close does not receive them.
+
+The Close Pack, individual exports and monthly workbooks are generated in memory in response to a merchant request. Payout Close does not persist the contents of those generated files after delivering the response.
 
 The files may contain financial and order-reference information from the merchant's Shopify store. Merchants are responsible for storing, sharing, and using downloaded files securely.
 

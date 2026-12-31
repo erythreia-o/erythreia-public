@@ -6,7 +6,9 @@ const root = process.cwd();
 const dist = path.join(root, "dist");
 const findings = [];
 
+const bankGuide = "guides/shopify-payout-bank-deposit-mismatch/index.html";
 const pages = new Map([
+  [bankGuide, "Why a Shopify payout can differ from your bank deposit."],
   ["index.html", "What went into this payout?"],
   ["payout-close/index.html", "Check Shopify payouts against your bank statement."],
   ["guides/shopify-payments-payout-reconciliation/index.html", "How to reconcile Shopify Payments payouts."],
@@ -134,6 +136,7 @@ if (await exists("_redirects")) {
 
 if (await exists("sitemap.xml")) {
   const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
+  if (!sitemap.includes("/guides/shopify-payout-bank-deposit-mismatch/")) findings.push("Missing bank guide in sitemap");
   if (!sitemap.includes("/guides/shopify-payments-payout-reconciliation/")) {
     findings.push("sitemap.xml: missing payout reconciliation guide");
   }
@@ -150,7 +153,7 @@ if (!(await exists(sample))) {
   }
 }
 
-for (const page of ["index.html", "payout-close/index.html", guidePath]) {
+for (const page of ["index.html", "payout-close/index.html", guidePath, bankGuide]) {
   if (!(await exists(page))) continue;
   const html = await readFile(path.join(dist, page), "utf8");
   const required = ['href="/' + sample + '"', 'href="https://apps.shopify.com/payout-close"'];

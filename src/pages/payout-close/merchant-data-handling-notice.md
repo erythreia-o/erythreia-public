@@ -6,7 +6,7 @@ description: "A concise data-handling summary for merchants using Payout Close."
 
 # Payout Close Data Handling Summary
 
-**Last updated:** December 21, 2026
+**Last updated:** December 31, 2026
 
 This summary explains the data practices most relevant to merchants using Payout Close. The [Privacy Policy](/payout-close/privacy-policy/) provides the complete notice.
 
@@ -24,7 +24,8 @@ Data is used to:
 - match payouts with their contributing transactions
 - identify exceptions and pending items
 - generate the Close Pack and individual exports
-- record limited pseudonymous reliability counters
+- verify Pro access with Shopify and generate monthly workbooks on request
+- count loading and export results, workbook availability and clicks to view plans under a pseudonymous shop identifier
 - provide support and meet Shopify compliance requirements
 
 Merchant data is not sold, used for unrelated advertising, or used to profile customers across stores.
@@ -33,7 +34,8 @@ Merchant data is not sold, used for unrelated advertising, or used to profile cu
 
 - App sessions are encrypted before storage.
 - Operational metrics use a one-way HMAC-derived shop identifier and contain no financial values or raw transaction contents.
-- Close Packs and individual exports are generated on demand and are not persistently stored by Payout Close after delivery.
+- Bank amounts you enter in Excel stay in your copy of the workbook.
+- Close Packs, individual exports and monthly workbooks are generated on demand and are not persistently stored by Payout Close after delivery.
 - The app does not maintain a separate copy of the merchant's orders, payouts, or customer database.
 
 ## Providers
