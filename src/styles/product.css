@@ -1,27 +1,44 @@
 .product-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(400px, .99fr);
+  grid-template-columns: minmax(0, .9fr) minmax(400px, 1.1fr);
   align-items: center;
-  gap: clamp(24px, 4vw, 52px);
-  padding: clamp(22px, 4vw, 50px);
+  gap: clamp(24px, 5vw, 72px);
+  padding: clamp(36px, 5vw, 68px) 0;
+  border: none;
+  background: none;
+  box-shadow: none;
 }
-.product-hero h1 { font-size: clamp(2.1rem, 4.25vw, 3.55rem); text-wrap: balance; }
-.product-hero .lede { font-size: clamp(1.02rem, 1.6vw, 1.16rem); margin-top: 20px; }
-.product-hero .button { padding: 10px 15px; text-align: center; }
-.product-hero .actions { margin-top: 22px; align-items: center; gap: 12px 20px; }
+.product-hero h1 {
+  font-size: clamp(2.4rem, 3.65vw, 2.85rem);
+  font-weight: 620;
+  line-height: 1.08;
+  letter-spacing: -.043em;
+  text-wrap: balance;
+}
+.product-hero .lede { max-width: 39ch; font-size: clamp(1.02rem, 1.5vw, 1.1rem); margin-top: 20px; }
+.product-hero .actions { margin-top: 22px; align-items: center; gap: 14px 22px; }
+.product-hero .fine-print { font-size: .86rem; line-height: 1.55; }
+.product-hero .kicker { font-weight: 620; font-size: 1rem; letter-spacing: -.015em; text-transform: none; margin-bottom: 19px; color: var(--accent); }
+.product-hero + .section { border-top: 1px solid var(--line); margin-top: 0; padding-top: 52px; }
 .plans { scroll-margin-top: 24px; }
-.plans h3 { font-size: 1.6rem; }
-.plans .pro { border-color: #6a968c; background: linear-gradient(140deg, #132c32, #101a2b 82%); }
-.plans .plan-price { color: var(--text); font-weight: 700; margin: 12px 0; }
+.plans h3 { font-size: 1.4rem; }
+.plans .pro { border-color: #b6c8ed; }
+.plans .plan-price { color: var(--text); font-weight: 600; margin: 12px 0; }
 .plans strong { color: var(--text); }
 .plans .notice { margin-top: 18px; }
-@media (max-width: 900px) {
-  .product-hero { grid-template-columns: 1fr; }
-  .product-hero h1 { max-width: 620px; font-size: clamp(2rem, 7vw, 3rem); }
+@media (max-width: 880px) {
+  .product-hero { grid-template-columns: 1fr; gap: 32px; }
+  .product-hero h1 { max-width: 600px; font-size: clamp(2rem, 7vw, 2.8rem); }
+  .product-hero .lede { max-width: 56ch; }
+  .product-hero .actions { margin-top: 20px; }
 }
 @media (max-width: 560px) {
-  .product-hero { padding: 24px 12px 12px; }
-  .product-hero > div { padding: 0 7px; }
+  .product-hero { padding: 14px 0 32px; }
   .product-hero .actions { justify-content: center; }
   .product-hero .text-link { padding: 6px 0; }
+  .product-hero + .section { padding-top: 32px; }
 }
+
+.bank-help { margin-top: 12px; font-size: .9rem; }
+.bank-help summary { color: var(--accent); cursor: pointer; font-weight: 550; width: fit-content; }
+.bank-help p { margin: 10px 0 0; line-height: 1.55; }

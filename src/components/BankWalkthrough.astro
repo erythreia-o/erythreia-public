@@ -1,0 +1,50 @@
+---
+import BankCheck from "./BankCheck.astro";
+---
+<div class="walkthrough">
+  <div class="copy">
+    <div class="name">Payout Close <span>Pro</span></div>
+    <h2>Did the full payout reach your bank?</h2>
+    <p>Enter bank amounts in Excel to see the difference for each Shopify payout.</p>
+  </div>
+  <BankCheck />
+</div>
+
+<style>
+  .walkthrough {
+    display: grid;
+    grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+    gap: 6%;
+    align-items: center;
+    border-radius: 16px;
+    padding: 6%;
+    background: #f0f4fb;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .copy { container-type: inline-size; }
+  .name { color: #2154a4; font-weight: 650; letter-spacing: -.025em; font-size: clamp(15px,4.7cqi,22px); }
+  .name span { font-weight: 460; margin-left: .1em; }
+  .walkthrough .copy h2 {
+    color: #101c31;
+    margin: .52em 0 .45em;
+    font-weight: 640;
+    font-size: clamp(28px, 11.2cqi, 53px);
+    letter-spacing: -.044em;
+    line-height: 1.075;
+    text-wrap: balance;
+  }
+  .walkthrough .copy p {
+    margin: 0;
+    color: #40506a;
+    font-size: clamp(15px, 4.45cqi, 21px);
+    letter-spacing: -.01em;
+    line-height: 1.52;
+    text-wrap: pretty;
+  }
+  @media (max-width: 745px) {
+    .walkthrough { grid-template-columns: 1fr; gap: 20px; padding: 24px 12px 12px; }
+    .walkthrough .copy { padding-inline: 8px; }
+    .walkthrough .copy h2 { font-size: clamp(25px, 7vw, 34px); }
+    .walkthrough .copy p { font-size: 16px; }
+  }
+</style>

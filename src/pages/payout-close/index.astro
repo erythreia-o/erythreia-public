@@ -11,20 +11,28 @@ import "../../styles/product.css";
     <div>
       <p class="kicker">Payout Close Pro</p>
       <h1>Check Shopify payouts against your bank statement.</h1>
-      <p class="lede">
-        Choose a month. Pro fills an Excel workbook with your reconciled
-        Shopify Payments payouts. Enter each bank amount to see the difference.
-        No bank connection or statement upload.
-      </p>
+      <p class="lede">Enter statement amounts in Excel. See which transfers differ, which amounts agree and which entries you still need to find.</p>
       <div class="actions">
         <a class="button primary" href="https://apps.shopify.com/payout-close">Start free on Shopify</a>
-        <a class="text-link" href="#plans">See pricing ↓</a>
+        <a class="text-link" href="#plans">See pricing</a>
       </div>
-      <p class="fine-print">
-        Check which months are available on Free before you choose Pro.
-      </p>
+      <p class="fine-print">Check available months on Free before choosing Pro.</p>
     </div>
-    <BankCheck />
+    <div>
+      <BankCheck />
+      <p class="fine-print">
+        <a href="/payout-close/payout-close-sample.xlsx" download>Try the Pro workbook in Excel</a>
+        · Sample data. No bank connection.
+      </p>
+      <details class="bank-help">
+        <summary>How to check the €1.50 difference</summary>
+        <p>In the sample, open <strong>Bank check</strong>. Cell D5 contains the bank entry.
+        Cell E5 subtracts the payout. Try 1109.06 in D5 using your local decimal separator.
+        The difference becomes zero.</p>
+        <p>When using your own statement, verify the reference and currency first.
+        Leave an entry blank if you cannot identify the transfer.</p>
+      </details>
+    </div>
   </section>
 
   <section class="section plans" id="plans" aria-labelledby="plans-heading">
