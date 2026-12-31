@@ -142,6 +142,11 @@ if (await exists("sitemap.xml")) {
   }
 }
 
+const picture = "payout-close/payout-close-pro-bank-check.png";
+if (!(await exists(picture)) || createHash("sha256").update(await readFile(path.join(dist, picture))).digest("hex") !==
+    "f82559c0f4014497e15facbfe4baa231c949733b67375ad95fc3fa8bc4b213a9") {
+  findings.push("Missing or unexpected workbook example image");
+}
 const sample = "payout-close/payout-close-sample.xlsx";
 if (!(await exists(sample))) {
   findings.push("Missing sample workbook");

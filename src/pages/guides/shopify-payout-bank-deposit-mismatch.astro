@@ -23,6 +23,7 @@ const structuredData = JSON.stringify({
   "@type": "Article",
   headline: "Why a Shopify payout can differ from your bank deposit",
   mainEntityOfPage: canonical,
+  image: "https://erythreia.pages.dev/payout-close/payout-close-pro-bank-check.png",
   datePublished: "2026-12-31",
   dateModified: "2026-12-31",
   author: { "@type": "Organization", name: "Erythreia", url: "https://erythreia.pages.dev/" },
@@ -38,7 +39,7 @@ const structuredData = JSON.stringify({
     <header class="hero compact">
       <p class="kicker">Shopify Payments · Bank reconciliation</p>
       <h1>Why a Shopify payout can differ from your bank deposit.</h1>
-      <p class="lead">
+      <p class="lede">
         Start with the net payout and the bank entry. If the amount in Shopify
         already includes fees and refunds, subtracting them again creates a difference.
       </p>
@@ -80,6 +81,11 @@ const structuredData = JSON.stringify({
     </section>
     <section>
       <h2>Try a short deposit in Excel.</h2>
+      <a href="/payout-close/payout-close-pro-bank-check.png" aria-label="View the sample workbook image at full size">
+        <img src="/payout-close/payout-close-pro-bank-check.png" width="1600" height="900" loading="lazy"
+          style="width: 100%; height: auto; border-radius: 12px;"
+          alt="Payout Close Pro workbook showing a €1.50 deposit difference" />
+      </a>
       <p>
         <a href="/payout-close/payout-close-sample.xlsx" download>Download the sample workbook (.xlsx)</a>
         and open <strong>Bank check</strong>. Row 5 shows €1,109.06 expected and
