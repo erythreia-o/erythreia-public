@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/guide.css";
+
+const updated = "December 31, 2026";
+const canonical = "https://erythreia.pages.dev/guides/shopify-payout-bank-deposit-mismatch/";
+const faq = [
+  {
+    question: "What if the deposit arrives next month?",
+    answer: "Keep both dates. For a payout issued on March 31 and credited on April 2, check the April statement before flagging a missing deposit. In the Payout Close workbook, look under the March issue month in UTC.",
+  },
+  {
+    question: "What if my statement has no transfer reference?",
+    answer: "Open the full bank entry. If the reference is still missing, ask your bank to trace the transfer using the bank reference from Shopify, when available. Keep ambiguous entries open.",
+  },
+  {
+    question: "Should I enter zero for a missing bank entry?",
+    answer: "Leave the cell blank until you find the entry. Zero means you observed an amount of zero. For a debit, enter the amount with a minus sign.",
+  },
+];
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Why a Shopify payout can differ from your bank deposit",
+  mainEntityOfPage: canonical,
+  datePublished: "2026-12-31",
+  dateModified: "2026-12-31",
+  author: { "@type": "Organization", name: "Erythreia", url: "https://erythreia.pages.dev/" },
+});
+---
+<BaseLayout
+  title="Shopify payout missing or different from your bank deposit?"
+  description="Trace a Shopify Payments transfer by reference, distinguish a bank delay from a short deposit and check a worked example in Excel."
+  ogType="article"
+>
+  <script slot="head" type="application/ld+json" set:html={structuredData}></script>
+  <article class="guide">
+    <header class="hero compact">
+      <p class="kicker">Shopify Payments · Bank reconciliation</p>
+      <h1>Why a Shopify payout can differ from your bank deposit.</h1>
+      <p class="lead">
+        Start with the net payout and the bank entry. If the amount in Shopify
+        already includes fees and refunds, subtracting them again creates a difference.
+      </p>
+      <p class="article-meta">Updated {updated}</p>
+    </header>
+    <section>
+      <h2>Find the transfer before comparing the numbers.</h2>
+      <ol class="step-list">
+        <li>
+          <h3>Open the payout in Shopify.</h3>
+          <p>Go to <strong>Finance → View payouts</strong>. Select the payout and check the status,
+          destination account, currency and bank reference, when available. For a failed payout,
+          follow the instructions in Shopify and check for a later retry.</p>
+        </li>
+        <li>
+          <h3>Check the next statement too.</h3>
+          <p>Shopify can show a transfer as deposited before the bank posts it.
+          Look on both sides of the month boundary. Compare the bank reference on the full
+          transaction details. Two transfers of the same amount can belong to different payouts.</p>
+        </li>
+        <li>
+          <h3>Compare amounts in the same currency.</h3>
+          <p>Subtract the expected payout from the signed bank amount. If your bank converted
+          the funds, get the original amount and conversion details before comparing them.
+          Check whether a fee appears as a separate debit. Keep it separate from the deposit.</p>
+        </li>
+      </ol>
+      <p class="source-note">
+        <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details">Shopify’s guide to payout details and bank references</a>
+      </p>
+    </section>
+    <section>
+      <h2>Two errors can cancel each other out.</h2>
+      <p>Suppose Shopify shows two €500 payouts. The bank shows €498 and €502.
+      Both totals are €1,000. If the transfer references identify those entries,
+      the individual differences are −€2 and +€2. Both still need an explanation.</p>
+      <p>If the payout itself looks wrong, <a href="/guides/shopify-payments-payout-reconciliation/">check its underlying transactions</a>.
+      If it adds up and the transfer is missing, give your bank the reference from Shopify.</p>
+    </section>
+    <section>
+      <h2>Try a short deposit in Excel.</h2>
+      <p>
+        <a href="/payout-close/payout-close-sample.xlsx" download>Download the sample workbook (.xlsx)</a>
+        and open <strong>Bank check</strong>. Row 5 shows €1,109.06 expected and
+        €1,107.56 received. The difference is −€1.50. Change D5 to 1109.06
+        using your local decimal separator. E5 should show zero.
+        This example uses fictional data. Only change the sample to try the formula.
+      </p>
+      <p>
+        For your store, Free checks the payout against its Shopify transactions.
+        Pro prepares the monthly workbook. You enter bank amounts in Excel and
+        verify references yourself. The app has no connection to your bank.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="https://apps.shopify.com/payout-close">View Payout Close on Shopify</a>
+        <a class="button secondary" href="/payout-close/#plans">Compare Free and Pro</a>
+      </div>
+    </section>
+    <section>
+      <h2>When a transfer is hard to identify</h2>
+      <div class="faq-list">
+        {faq.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>
