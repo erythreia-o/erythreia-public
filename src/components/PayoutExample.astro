@@ -1,0 +1,108 @@
+<figure class="example" id="sample" aria-labelledby="sample-title">
+  <figcaption>
+    <strong id="sample-title">Sample payout</strong>
+    <span>5 Mar 2026 · EUR</span>
+  </figcaption>
+  <dl>
+    <div><dt>Card payments</dt><dd>€1,135.00</dd></div>
+    <div><dt>Processing fees</dt><dd>−€25.94</dd></div>
+    <div class="net"><dt>Shopify sent</dt><dd>€1,109.06</dd></div>
+  </dl>
+  <fieldset>
+    <legend>Try a bank statement entry</legend>
+    <div class="choices">
+      <input type="radio" name="deposit" id="lower" checked />
+      <label for="lower">€1,107.56</label>
+      <input type="radio" name="deposit" id="equal" />
+      <label for="equal">€1,109.06</label>
+      <input type="radio" name="deposit" id="unknown" />
+      <label for="unknown">Not found</label>
+      <div class="results" aria-live="polite" aria-atomic="true">
+        <div class="lower">
+          <strong>€1.50 less than expected</strong>
+          <p>Check the transfer reference and any bank charges. Shopify’s fees are already deducted.</p>
+        </div>
+        <div class="equal">
+          <strong>The amounts agree</strong>
+          <p>Confirm the currency, reference and posting date. Two deposits can have the same amount.</p>
+        </div>
+        <div class="unknown">
+          <strong>Still to verify</strong>
+          <p>Leave the entry blank. Check the next statement and trace the transfer with your bank.</p>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+</figure>
+
+<style>
+  .example {
+    --pad: clamp(16px, 2.4vw, 32px);
+    margin: 0;
+    padding: var(--pad);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 16px 38px -14px #20345721, 0 2px 6px #20345706;
+    font-variant-numeric: tabular-nums lining-nums;
+    container-type: inline-size;
+    scroll-margin-top: 20px;
+  }
+  figcaption, dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 10px;
+  }
+  figcaption strong { font-size: 1.15rem; letter-spacing: -.025em; }
+  figcaption span { font-size: .86rem; color: var(--muted); }
+  dl { margin: 18px 0 20px; }
+  dl > div {
+    padding: 6px 0;
+    color: var(--muted);
+    font-size: clamp(.92rem, 3.6cqi, 1.04rem);
+  }
+  dd { margin: 0; color: var(--text); }
+  .net {
+    padding: 12px 0 0;
+    margin-top: 7px;
+    border-top: 1px solid var(--line);
+    font-weight: 630;
+    color: var(--text);
+  }
+  .net dd { font-size: clamp(1.19rem, 5.2cqi, 1.56rem); letter-spacing: -.035em; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { padding: 0 0 10px; font-size: .9rem; font-weight: 570; }
+  .choices { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  label {
+    display: grid; place-items: center; cursor: pointer;
+    min-height: 44px; padding: 6px 2px; text-align: center;
+    border: 1px solid #adbdd2; border-radius: 8px;
+    font-size: clamp(.81rem, 3.5cqi, .95rem);
+    color: var(--text);
+  }
+  label:hover { background: var(--bg); border-color: var(--accent); }
+  input:checked + label { background: #eaf1ff; color: var(--accent-strong); font-weight: 640; border: 2px solid var(--accent); }
+  input:focus-visible + label { outline: 2px solid var(--text); outline-offset: 2px; }
+  .results { grid-column: 1 / -1; display: grid; margin-top: 8px; }
+  .results > div {
+    grid-area: 1 / 1; visibility: hidden;
+    padding: 14px 16px; border-radius: 10px;
+    background: var(--bg); font-size: .94rem;
+  }
+  .results .lower { background: #fff6e8; color: #804608; }
+  .results .equal { background: #ebf6f1; color: #145540; }
+  .results p { margin: 4px 0 0; font-size: .88rem; line-height: 1.5; color: #374660; }
+  #lower:checked ~ .results .lower,
+  #equal:checked ~ .results .equal,
+  #unknown:checked ~ .results .unknown { visibility: visible; }
+  @container (max-width: 268px) {
+    .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    label[for="unknown"] { grid-column: 1 / -1; }
+  }
+  @media (forced-colors: active) {
+    input:checked + label { border: 3px solid Highlight; text-decoration: underline; }
+  }
+</style>

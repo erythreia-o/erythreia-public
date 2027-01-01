@@ -167,7 +167,28 @@ for (const page of ["index.html", "payout-close/index.html", guidePath, bankGuid
   } else {
     required.push('href="/payout-close/#plans"');
   }
-  if (page !== guidePath) {
+  if (page === "index.html") {
+    // Worksheet row 5 has zero refunds. Express all amounts in cents.
+    const example = html.match(/<figure[^>]*id="sample"[^>]*>(.*?)<\/figure>/s)?.[1] ?? "";
+    const cents = [...example.matchAll(/(−?)€([0-9,]+)\.(\d{2})(?!\d)/g)].map(([, sign, euros, fraction]) =>
+      BigInt(euros.replaceAll(",", "") + fraction) * (sign ? -1n : 1n));
+    const [gross, fees, payout, lower, equal, shortfall] = cents;
+    if (cents.length !== 6 || gross + fees !== payout || payout !== 110906n ||
+        lower - payout !== -shortfall || equal !== payout) {
+      findings.push("Payout example does not tie to the sample workbook");
+    }
+    required.push('href="https://payout-close-recovery.erythreia.workers.dev/capture/overview"');
+    for (const value of ["5 Mar 2026", "€1,135.00", "−€25.94", "€1,109.06", "€1,107.56",
+      "€1.50 less than expected", "The amounts agree", "Still to verify", "Leave the entry blank",
+      'id="sample"', 'aria-live="polite"']) {
+      if (!html.includes(value)) findings.push("Missing payout example detail: " + value);
+    }
+    const radio = [...html.matchAll(/<input\b[^>]*type="radio"[^>]*>/g)].map(m => m[0]);
+    if (radio.length !== 3 || radio.filter(tag => /\bchecked\b/.test(tag)).length !== 1 ||
+        !radio.some(tag => tag.includes('id="lower"') && /\bchecked\b/.test(tag)) ||
+        ["lower", "equal", "unknown"].some(id => !html.includes('for="' + id + '"')) ||
+        /<script\b|<form\b/i.test(html)) findings.push("Unexpected payout example controls");
+  } else if (page !== guidePath) {
     // Match the first three bank rows in the pinned synthetic workbook.
     for (const values of [
       ["2 Mar", "742.15", "742.15", "0.00"],

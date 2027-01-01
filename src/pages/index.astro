@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import BankCheck from "../components/BankCheck.astro";
+import PayoutExample from "../components/PayoutExample.astro";
 import "../styles/product.css";
 ---
 <BaseLayout
@@ -11,18 +11,18 @@ import "../styles/product.css";
     <div>
       <p class="kicker">Shopify Payments</p>
       <h1>What went into this payout?</h1>
-      <p class="lede">See how fees, refunds and adjustments change the amount Shopify sends. Download the breakdown for your bookkeeper.</p>
+      <p class="lede">Trace fees, refunds and adjustments to each payout. Get a free breakdown to share with your bookkeeper.</p>
       <div class="actions">
         <a class="button primary" href="https://apps.shopify.com/payout-close">Start free on Shopify</a>
-        <a class="text-link" href="/payout-close/#plans">Compare plans</a>
+        <a class="text-link" href="https://payout-close-recovery.erythreia.workers.dev/capture/overview" target="_blank" rel="noreferrer">Try the demo ↗</a>
       </div>
       <p class="fine-print">Requires Shopify Payments. Read-only access.</p>
     </div>
     <div>
-      <BankCheck />
+      <PayoutExample />
       <p class="fine-print">
-        <a href="/payout-close/payout-close-sample.xlsx" download>Try the Pro workbook in Excel</a>
-        · Sample data. No bank connection.
+        <a href="/payout-close/payout-close-sample.xlsx" download>Try the Pro sample in Excel</a>
+        · Find 5 March on row 5 of Bank check.
       </p>
     </div>
   </section>
@@ -45,8 +45,8 @@ import "../styles/product.css";
       </article>
       <article class="card">
         <h3>Did the right amount reach my bank?</h3>
-        <p>Compare the amount on your statement with each eligible payout. Keep currencies separate.</p>
-        <a href="/payout-close/#plans">Check whether Pro fits</a>
+        <p>Enter statement amounts in the Pro Excel workbook. See differences for each payout by currency.</p>
+        <a href="/payout-close/#plans">Compare Free and Pro</a>
       </article>
     </div>
   </section>
