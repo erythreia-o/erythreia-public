@@ -64,12 +64,12 @@ for (const relativePath of removedReviewAssets) {
 }
 
 const requiredCopy = [
-  ["src/pages/index.astro", "What went into this payout?"],
+  ["src/lib/home.mjs", "What went into this payout?"],
   ["src/pages/payout-close/support.astro", "Do not send"],
   ["src/pages/payout-close/privacy-policy.md", "Operational metrics"],
   ["src/pages/guides/shopify-payments-payout-reconciliation.astro", "How to reconcile Shopify Payments payouts."],
   ["src/pages/guides/shopify-payments-payout-reconciliation.astro", "Does Payout Close create accounting entries?"],
-  ["src/layouts/BaseLayout.astro", "Payout Close is operated by Erythreia."],
+  ["src/lib/home.mjs", "Payout Close is operated by Erythreia."],
 ];
 
 for (const [relativePath, expected] of requiredCopy) {

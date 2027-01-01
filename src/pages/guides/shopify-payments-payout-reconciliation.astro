@@ -1,8 +1,9 @@
 ---
+import { pack } from "../../lib/home.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/guide.css";
 
-const updated = "December 31, 2026";
+const updated = "January 1, 2027";
 const canonical = "https://erythreia.pages.dev/guides/shopify-payments-payout-reconciliation/";
 
 const faq = [
@@ -36,7 +37,7 @@ const structuredData = JSON.stringify([
     description:
       "A practical workflow for matching Shopify Payments payouts to charges, refunds, fees, reserves, and adjustments.",
     datePublished: "2026-12-21",
-    dateModified: "2026-12-31",
+    dateModified: "2027-01-01",
     mainEntityOfPage: canonical,
     author: {
       "@type": "Organization",
@@ -166,9 +167,16 @@ const structuredData = JSON.stringify([
         <li>
           <h3>Recalculate the signed net exactly</h3>
           <p>
-            Add the signed net value of every contributing balance transaction in the
-            payout currency. Compare the exact result with the payout amount. Do not
-            round intermediate values or combine currencies.
+            Exclude the payout transfer itself. Add the signed net amounts of the remaining
+            linked transactions in the payout currency. Fees are already deducted from net.
+            Compare that sum with the payout without rounding. Separately, the signed transfer
+            and the payout should add up to zero.
+          </p>
+          <p>
+            In the <a href={pack} rel="noreferrer">sample Close Pack (ZIP)</a>,
+            €20.00 in charges minus €0.55 in fees and a €1.00 adjustment leaves €18.45.
+            Shopify reports €19.45, so €1.00 needs review. The transfer of −€19.45
+            offsets the payout exactly. That check alone would miss the difference.
           </p>
         </li>
         <li>
@@ -313,7 +321,8 @@ const structuredData = JSON.stringify([
       <p>
         The free plan checks payout totals against the transactions Shopify
         assigns to each payout. It flags differences and keeps pending activity
-        separate. Download these six files together in a Close Pack.
+        separate. Download these six files together in a Close Pack. The pending file
+        repeats rows from the transaction file. Count each transaction only once.
       </p>
       <div class="file-list" role="list">
         <code role="listitem">README.txt</code>

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
+import { copy, pages as homes, listing, book, demo, pack } from "../src/lib/home.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
@@ -9,7 +10,7 @@ const findings = [];
 const bankGuide = "guides/shopify-payout-bank-deposit-mismatch/index.html";
 const pages = new Map([
   [bankGuide, "Why a Shopify payout can differ from your bank deposit."],
-  ["index.html", "What went into this payout?"],
+  ...Object.entries(homes).map(([lang, route]) => [route.slice(1) + "index.html", copy[lang].heading]),
   ["payout-close/index.html", "Check Shopify payouts against your bank statement."],
   ["guides/shopify-payments-payout-reconciliation/index.html", "How to reconcile Shopify Payments payouts."],
   ["payout-close/support/index.html", "Get help with Payout Close."],
@@ -78,6 +79,45 @@ for (const [relativePath, expected] of pages) {
       findings.push(`${relativePath}: broken internal link ${href} -> ${target}`);
     }
   }
+}
+
+const sitemapText = await readFile(path.join(dist, "sitemap.xml"), "utf8");
+const origin = "https://erythreia.pages.dev";
+const numberFormats = {
+  en: ["€20.00", "−€0.55", "−€1.00", "€18.45", "€19.45", "€1,109.06", "€1,107.56"],
+  fr: ["20,00 €", "−0,55 €", "−1,00 €", "18,45 €", "19,45 €", "1 109,06 €", "1 107,56 €"],
+  de: ["20,00 €", "−0,55 €", "−1,00 €", "18,45 €", "19,45 €", "1.109,06 €", "1.107,56 €"],
+  es: ["20,00 €", "−0,55 €", "−1,00 €", "18,45 €", "19,45 €", "1109,06 €", "1107,56 €"],
+};
+for (const [lang, route] of Object.entries(homes)) {
+  const page = route.slice(1) + "index.html";
+  if (!(await exists(page))) continue;
+  const html = (await readFile(path.join(dist, page), "utf8"))
+    .replace(/&(?:amp|#38|#x26);/gi, "&").replace(/&nbsp;|&#160;|&#8239;|[\u00a0\u202f]/g, " ");
+  const t = copy[lang];
+  const check = (condition, message) => { if (!condition) findings.push(page + ": " + message); };
+  check(sitemapText.includes("<loc>" + origin + route + "</loc>"), "missing sitemap entry");
+  check(html.includes('<html lang="' + lang + '"'), "wrong page language");
+  const tags = [...html.matchAll(/<link\b[^>]*>/g)].map(m => m[0]);
+  check(tags.some(tag => tag.includes('rel="canonical"') && tag.includes('href="' + origin + route + '"')), "wrong canonical");
+  for (const [code, url] of Object.entries({ ...homes, "x-default": "/" })) {
+    check(tags.some(tag => tag.includes('rel="alternate"') && tag.includes('hreflang="' + code + '"') &&
+      tag.includes('href="' + origin + url + '"')), "missing alternate " + code);
+  }
+  for (const href of [listing, book, demo, pack, "/payout-close/#plans"]) {
+    check(html.includes('href="' + href + '"'), "missing " + href);
+  }
+  for (const item of [t.gap, t.low, t.equal, t.open, t.trial, t.trust, t.date, t.bankDate, ...numberFormats[lang]]) {
+    check(Boolean(item) && html.includes(item), "missing " + item);
+  }
+  const controls = [...html.matchAll(/<input\b[^>]*type="radio"[^>]*>/g)].map(m => m[0]);
+  check(controls.length === 5 && controls.filter(tag => /\bchecked\b/.test(tag)).length === 2, "unexpected radio controls");
+  for (const id of ["free", "pro", "lower", "equal", "unknown"]) {
+    check(controls.some(tag => tag.includes('id="' + id + '"') &&
+      tag.includes('name="' + (["free","pro"].includes(id) ? "sample" : "deposit") + '"') &&
+      /\bchecked\b/.test(tag) === ["free", "lower"].includes(id)) && html.includes('for="' + id + '"'), "bad control " + id);
+  }
+  check(!/<script\b|<form\b/i.test(html), "unexpected script or form");
 }
 
 const guidePath = "guides/shopify-payments-payout-reconciliation/index.html";
@@ -163,13 +203,19 @@ for (const page of ["index.html", "payout-close/index.html", guidePath, bankGuid
   const html = await readFile(path.join(dist, page), "utf8");
   const required = ['href="/' + sample + '"', 'href="https://apps.shopify.com/payout-close"'];
   if (page === "payout-close/index.html") {
-    required.push('id="plans"', 'id="sample"', 'id="close-pack"', "14-day free trial", "$19 USD", "500 payouts and 2,000 transactions");
+    required.push('id="tutorial"', 'href="' + demo + '"', 'href="/guides/shopify-payments-payout-reconciliation/#workflow"',
+      'id="plans"',  "neither plan can produce a complete report", "Count each transaction only once", 'id="sample"', 'id="close-pack"', "14-day free trial", "$19 USD", "500 payouts and 2,000 transactions");
   } else {
     required.push('href="/payout-close/#plans"');
   }
   if (page === "index.html") {
     // Worksheet row 5 has zero refunds. Express all amounts in cents.
-    const example = html.match(/<figure[^>]*id="sample"[^>]*>(.*?)<\/figure>/s)?.[1] ?? "";
+    const free = html.match(/<figure[^>]*id="shopify-example"[^>]*>(.*?)<\/figure>/s)?.[1] ?? "";
+    const lines = [...free.matchAll(/<dd[^>]*>(−?)€(\d+)\.(\d{2})<\/dd>/g)].map(([, sign, euros, fraction]) =>
+      BigInt(euros + fraction) * (sign ? -1n : 1n));
+    if (lines.length !== 5 || lines[0] + lines[1] + lines[2] !== lines[3] ||
+        lines[3] !== 1845n || lines[4] - lines[3] !== 100n) findings.push("Free example does not tie to the demo ZIP");
+    const example = html.match(/<figure[^>]*id="bank-example"[^>]*>(.*?)<\/figure>/s)?.[1] ?? "";
     const cents = [...example.matchAll(/(−?)€([0-9,]+)\.(\d{2})(?!\d)/g)].map(([, sign, euros, fraction]) =>
       BigInt(euros.replaceAll(",", "") + fraction) * (sign ? -1n : 1n));
     const [gross, fees, payout, lower, equal, shortfall] = cents;
@@ -183,7 +229,7 @@ for (const page of ["index.html", "payout-close/index.html", guidePath, bankGuid
       'id="sample"', 'aria-live="polite"']) {
       if (!html.includes(value)) findings.push("Missing payout example detail: " + value);
     }
-    const radio = [...html.matchAll(/<input\b[^>]*type="radio"[^>]*>/g)].map(m => m[0]);
+    const radio = [...example.matchAll(/<input\b[^>]*type="radio"[^>]*>/g)].map(m => m[0]);
     if (radio.length !== 3 || radio.filter(tag => /\bchecked\b/.test(tag)).length !== 1 ||
         !radio.some(tag => tag.includes('id="lower"') && /\bchecked\b/.test(tag)) ||
         ["lower", "equal", "unknown"].some(id => !html.includes('for="' + id + '"')) ||

@@ -1,106 +1,115 @@
-<figure class="example" id="sample" aria-labelledby="sample-title">
-  <figcaption>
-    <strong id="sample-title">Sample payout</strong>
-    <span>5 Mar 2026 · EUR</span>
-  </figcaption>
-  <dl>
-    <div><dt>Card payments</dt><dd>€1,135.00</dd></div>
-    <div><dt>Processing fees</dt><dd>−€25.94</dd></div>
-    <div class="net"><dt>Shopify sent</dt><dd>€1,109.06</dd></div>
-  </dl>
-  <fieldset>
-    <legend>Try a bank statement entry</legend>
-    <div class="choices">
-      <input type="radio" name="deposit" id="lower" checked />
-      <label for="lower">€1,107.56</label>
-      <input type="radio" name="deposit" id="equal" />
-      <label for="equal">€1,109.06</label>
-      <input type="radio" name="deposit" id="unknown" />
-      <label for="unknown">Not found</label>
-      <div class="results" aria-live="polite" aria-atomic="true">
-        <div class="lower">
-          <strong>€1.50 less than expected</strong>
-          <p>Check the transfer reference and any bank charges. Shopify’s fees are already deducted.</p>
-        </div>
-        <div class="equal">
-          <strong>The amounts agree</strong>
-          <p>Confirm the currency, reference and posting date. Two deposits can have the same amount.</p>
-        </div>
-        <div class="unknown">
-          <strong>Still to verify</strong>
-          <p>Leave the entry blank. Check the next statement and trace the transfer with your bank.</p>
+---
+import { copy, book, pack } from "../lib/home.mjs";
+const { lang } = Astro.props;
+const t = copy[lang];
+// Format integer cents without converting a decimal price to a floating point number.
+function euros(cents: number) {
+  const digits = String(Math.abs(cents)).padStart(3, "0");
+  const separator = lang === "en" ? "," : lang === "fr" ? " " : lang === "de" ? "." : "";
+  const whole = digits.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+  const fraction = digits.slice(-2);
+  return (cents < 0 ? "−" : "") + (lang === "en" ? `€${whole}.${fraction}` : `${whole},${fraction} €`);
+}
+---
+<fieldset class="example" id="sample">
+  <legend class="sr">{t.example}</legend>
+  <input type="radio" name="sample" id="free" checked />
+  <label for="free">{t.store} <small>Free</small></label>
+  <input type="radio" name="sample" id="pro" />
+  <label for="pro">{t.bank} <small>Pro</small></label>
+
+  <figure class="free" id="shopify-example">
+    <figcaption><strong>{t.sample} 1</strong> <span>{t.date} · EUR</span></figcaption>
+    <dl>
+      <div><dt>{t.charged}</dt><dd>{euros(2000)}</dd></div>
+      <div><dt>{t.fees}</dt><dd>{euros(-55)}</dd></div>
+      <div><dt>{t.adjustment}</dt><dd>{euros(-100)}</dd></div>
+      <div class="total"><dt>{t.linked}</dt><dd>{euros(1845)}</dd></div>
+      <div class="net"><dt>{t.sent}</dt><dd>{euros(1945)}</dd></div>
+    </dl>
+    <div class="result lower">
+      <strong>{t.gap}</strong>
+      <p>{t.explain}</p>
+    </div>
+    <div class="deliverable"><a href={pack} rel="noreferrer">{t.evidence}</a><span>{t.demoNote}</span></div>
+  </figure>
+
+  <figure class="pro" id="bank-example">
+    <figcaption><strong>{t.sample} 2</strong> <span>{t.bankDate} · EUR</span></figcaption>
+    <dl>
+      <div><dt>{t.charged}</dt><dd>{euros(113500)}</dd></div>
+      <div><dt>{t.fees}</dt><dd>{euros(-2594)}</dd></div>
+      <div class="net total"><dt>{t.sent}</dt><dd>{euros(110906)}</dd></div>
+    </dl>
+    <fieldset>
+      <legend>{t.question}</legend>
+      <div class="choices">
+        <input type="radio" name="deposit" id="lower" checked />
+        <label for="lower">{euros(110756)}</label>
+        <input type="radio" name="deposit" id="equal" />
+        <label for="equal">{euros(110906)}</label>
+        <input type="radio" name="deposit" id="unknown" />
+        <label for="unknown">{t.missing}</label>
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <div class="result lower"><strong>{t.low}</strong><p>{t.lowHelp}</p></div>
+          <div class="result equal"><strong>{t.equal}</strong><p>{t.equalHelp}</p></div>
+          <div class="result unknown"><strong>{t.open}</strong><p>{t.openHelp}</p></div>
         </div>
       </div>
-    </div>
-  </fieldset>
-</figure>
+    </fieldset>
+    <div class="deliverable"><a href={book} download>{t.excel}</a><span>{t.row}</span></div>
+  </figure>
+</fieldset>
 
 <style>
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .example {
-    --pad: clamp(16px, 2.4vw, 32px);
-    margin: 0;
-    padding: var(--pad);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: white;
-    box-shadow: 0 16px 38px -14px #20345721, 0 2px 6px #20345706;
-    font-variant-numeric: tabular-nums lining-nums;
     container-type: inline-size;
-    scroll-margin-top: 20px;
+    position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: white; border: 1px solid #d5deeb; border-radius: 18px;
+    box-shadow: 0 16px 38px -14px #20345721, 0 2px 6px #20345706;
+    font-variant-numeric: tabular-nums lining-nums; scroll-margin-top: 20px;
   }
-  figcaption, dl > div {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 4px 10px;
-  }
-  figcaption strong { font-size: 1.15rem; letter-spacing: -.025em; }
-  figcaption span { font-size: .86rem; color: var(--muted); }
-  dl { margin: 18px 0 20px; }
-  dl > div {
-    padding: 6px 0;
-    color: var(--muted);
-    font-size: clamp(.92rem, 3.6cqi, 1.04rem);
-  }
+  .sr, input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  label { display: flex; align-items: center; justify-content: center; cursor: pointer; min-height: 44px; padding: 7px 3px; font-size: clamp(.81rem,3.35cqi,.94rem); color: var(--muted); }
+  .example > label { min-height: 54px; flex-wrap: wrap; gap: 4px 8px; background: #f3f6fb; border-bottom: 1px solid var(--line); font-weight: 560; }
+  label[for="free"] { border-radius: 17px 0 0; }
+  label[for="pro"] { border-radius: 0 17px 0 0; }
+  small { font-size: .7rem; font-weight: 660; padding: 3px 6px; border-radius: 5px; background: #e4eaf3; }
+  .example > input:checked + label { background: white; color: var(--accent-strong); box-shadow: inset 0 -3px #245bc2; }
+  input:checked + label small { color: #184696; background: #e5eeff; }
+  label:hover { color: var(--accent-strong); text-decoration: underline; }
+  input:focus-visible + label { outline: 2px solid var(--text); outline-offset: -4px; }
+  figure { grid-column: 1 / -1; margin: 0; padding: clamp(14px,5cqi,28px); min-width: 0; }
+  #pro:checked ~ .free, #free:checked ~ .pro { display: none; }
+  figcaption, dl > div, .deliverable { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+  figcaption strong { font-size: 1.1rem; letter-spacing: -.025em; }
+  figcaption span, .deliverable { font-size: .84rem; color: var(--muted); }
+  dl { margin: 14px 0 16px; }
+  dl > div { padding: 5px 0; color: var(--muted); font-size: clamp(.9rem,3.6cqi,1rem); }
   dd { margin: 0; color: var(--text); }
-  .net {
-    padding: 12px 0 0;
-    margin-top: 7px;
-    border-top: 1px solid var(--line);
-    font-weight: 630;
-    color: var(--text);
-  }
-  .net dd { font-size: clamp(1.19rem, 5.2cqi, 1.56rem); letter-spacing: -.035em; }
-  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-  legend { padding: 0 0 10px; font-size: .9rem; font-weight: 570; }
+  .total { padding-top: 12px; margin-top: 7px; border-top: 1px solid var(--line); }
+  .net { font-weight: 620; color: var(--text); }
+  .net dd { font-size: clamp(1.19rem,5cqi,1.45rem); letter-spacing: -.03em; }
+  legend { padding: 0 0 9px; font-size: .9rem; font-weight: 570; }
   .choices { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
-  input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
-  label {
-    display: grid; place-items: center; cursor: pointer;
-    min-height: 44px; padding: 6px 2px; text-align: center;
-    border: 1px solid #adbdd2; border-radius: 8px;
-    font-size: clamp(.81rem, 3.5cqi, .95rem);
-    color: var(--text);
-  }
-  label:hover { background: var(--bg); border-color: var(--accent); }
-  input:checked + label { background: #eaf1ff; color: var(--accent-strong); font-weight: 640; border: 2px solid var(--accent); }
-  input:focus-visible + label { outline: 2px solid var(--text); outline-offset: 2px; }
+  .choices label { text-align: center; border: 1px solid #adbdd2; border-radius: 8px; color: var(--text); }
+  .choices input:checked + label { background: #eaf1ff; color: var(--accent-strong); font-weight: 640; border: 2px solid var(--accent); }
   .results { grid-column: 1 / -1; display: grid; margin-top: 8px; }
-  .results > div {
-    grid-area: 1 / 1; visibility: hidden;
-    padding: 14px 16px; border-radius: 10px;
-    background: var(--bg); font-size: .94rem;
-  }
-  .results .lower { background: #fff6e8; color: #804608; }
-  .results .equal { background: #ebf6f1; color: #145540; }
-  .results p { margin: 4px 0 0; font-size: .88rem; line-height: 1.5; color: #374660; }
-  #lower:checked ~ .results .lower,
-  #equal:checked ~ .results .equal,
-  #unknown:checked ~ .results .unknown { visibility: visible; }
-  @container (max-width: 268px) {
+  .result { padding: 14px 16px; border-radius: 10px; background: var(--bg); font-size: .94rem; }
+  .results .result { grid-area: 1 / 1; visibility: hidden; }
+  .lower { background: #fff6e8; color: #804608; }
+  .equal { background: #ebf6f1; color: #145540; }
+  .result p { margin: 4px 0 0; font-size: .88rem; line-height: 1.5; color: #374660; }
+  #lower:checked ~ .results .lower, #equal:checked ~ .results .equal, #unknown:checked ~ .results .unknown { visibility: visible; }
+  .deliverable { margin-top: 16px; line-height: 1.55; }
+  .deliverable a { font-weight: 580; }
+  @container (max-width: 365px) {
     .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     label[for="unknown"] { grid-column: 1 / -1; }
+    .example > label { flex-direction: column; }
+    dl > div { gap: 4px 8px; }
+    dd { margin-left: auto; }
   }
   @media (forced-colors: active) {
     input:checked + label { border: 3px solid Highlight; text-decoration: underline; }
