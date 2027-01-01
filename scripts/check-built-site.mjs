@@ -93,7 +93,7 @@ for (const [lang, route] of Object.entries(homes)) {
   const page = route.slice(1) + "index.html";
   if (!(await exists(page))) continue;
   const html = (await readFile(path.join(dist, page), "utf8"))
-    .replaceAll("&amp;", "&").replace(/&nbsp;|&#160;|&#8239;|[\u00a0\u202f]/g, " ");
+    .replace(/&(?:amp|#38|#x26);/gi, "&").replace(/&nbsp;|&#160;|&#8239;|[\u00a0\u202f]/g, " ");
   const t = copy[lang];
   const check = (condition, message) => { if (!condition) findings.push(page + ": " + message); };
   check(sitemapText.includes("<loc>" + origin + route + "</loc>"), "missing sitemap entry");
