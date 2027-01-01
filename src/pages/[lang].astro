@@ -1,0 +1,9 @@
+---
+import Storefront from "../components/Storefront.astro";
+import { pages } from "../lib/home.mjs";
+
+export function getStaticPaths() {
+  return Object.keys(pages).filter(lang => lang !== "en").map(lang => ({ params: { lang } }));
+}
+---
+<Storefront lang={Astro.params.lang} />

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/sitemap/0.9">
   <url><loc>https://erythreia.pages.dev/</loc></url>
+  <url><loc>https://erythreia.pages.dev/fr/</loc></url>
+  <url><loc>https://erythreia.pages.dev/de/</loc></url>
+  <url><loc>https://erythreia.pages.dev/es/</loc></url>
   <url><loc>https://erythreia.pages.dev/payout-close/</loc></url>
   <url><loc>https://erythreia.pages.dev/guides/shopify-payments-payout-reconciliation/</loc></url>
   <url><loc>https://erythreia.pages.dev/guides/shopify-payout-bank-deposit-mismatch/</loc></url>

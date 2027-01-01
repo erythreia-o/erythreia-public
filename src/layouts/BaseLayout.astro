@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { copy, pages, languages } from "../lib/home.mjs";
 
 type Frontmatter = {
   title?: string;
@@ -8,12 +9,16 @@ type Frontmatter = {
 };
 
 const {
+  lang = "en",
+  home = false,
   title: directTitle,
   description: directDescription,
   frontmatter,
   robots: directRobots,
   ogType: directOgType,
 } = Astro.props as {
+  lang?: keyof typeof pages;
+  home?: boolean;
   title?: string;
   description?: string;
   frontmatter?: Frontmatter;
@@ -33,13 +38,14 @@ const description =
 
 const robots = directRobots ?? "index, follow";
 const ogType = directOgType ?? "website";
-const workbookPage = ["/", "/payout-close/", "/guides/shopify-payout-bank-deposit-mismatch/", "/guides/shopify-payments-payout-reconciliation/"].includes(Astro.url.pathname);
+const t = copy[lang];
+const workbookPage = home || ["/", "/payout-close/", "/guides/shopify-payout-bank-deposit-mismatch/", "/guides/shopify-payments-payout-reconciliation/"].includes(Astro.url.pathname);
 const image = "https://erythreia.pages.dev/payout-close/payout-close-pro-bank-check.png";
 const imageAlt = "Payout Close Pro compares a €1,109.06 payout with a €1,107.56 bank entry";
 const canonical = new URL(Astro.url.pathname, "https://erythreia.pages.dev").toString();
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,6 +54,11 @@ const canonical = new URL(Astro.url.pathname, "https://erythreia.pages.dev").toS
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#f7f9fc" />
     <link rel="canonical" href={canonical} />
+
+    {home && Object.entries(pages).map(([code, path]) => (
+      <link rel="alternate" hreflang={code} href={new URL(path, canonical).href} />
+    ))}
+    {home && <link rel="alternate" hreflang="x-default" href="https://erythreia.pages.dev/" />}
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Payout Close" />
@@ -72,17 +83,31 @@ const canonical = new URL(Astro.url.pathname, "https://erythreia.pages.dev").toS
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{t.skip}</a>
 
     <div class="site-shell">
       <header class="site-header">
-        <a class="brand" href="/" aria-label="Payout Close home">Payout Close</a>
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="/" aria-current={Astro.url.pathname === "/" ? "page" : undefined}>Overview</a>
-          <a href="/payout-close/" aria-current={Astro.url.pathname === "/payout-close/" ? "page" : undefined}>Product &amp; pricing</a>
-          <a href="/guides/shopify-payments-payout-reconciliation/" aria-current={Astro.url.pathname === "/guides/shopify-payments-payout-reconciliation/" ? "page" : undefined}>Guide</a>
-          <a href="/payout-close/support/" aria-current={Astro.url.pathname === "/payout-close/support/" ? "page" : undefined}>Support</a>
+        <a class="brand" href={pages[lang]}>
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="8" fill="#184db1"/>
+            <path d="M7 8h13M7 13h7M7 18h3M14 18l2.4 2.4L22 14" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Payout Close
+        </a>
+        <nav class="nav" aria-label={t.nav}>
+          <a href="/payout-close/#plans" hreflang="en">{t.prices}</a>
+          <a href="/guides/shopify-payments-payout-reconciliation/" hreflang="en">{t.guide}</a>
+          <a href="/payout-close/support/" hreflang="en">{t.support}</a>
         </nav>
+        <details class="locale">
+          <summary aria-label={t.language + " · " + languages[lang]}>{languages[lang]}</summary>
+          <nav aria-label={t.language}>
+            {Object.entries(languages).map(([key, name]) => (
+              <a lang={key} hreflang={key} href={pages[key as keyof typeof pages]}
+                aria-current={home && key === lang ? "page" : undefined}>{name}</a>
+            ))}
+          </nav>
+        </details>
       </header>
 
       <main id="main-content">
@@ -90,10 +115,10 @@ const canonical = new URL(Astro.url.pathname, "https://erythreia.pages.dev").toS
       </main>
 
       <footer class="footer">
-        <span>Payout Close is operated by Erythreia.</span>
-        <a href="/payout-close/privacy-policy/">Privacy</a>
-        <a href="/payout-close/merchant-agreement/">Terms</a>
-        <a href="mailto:erythreia@proton.me">Contact support</a>
+        <span>{t.operator}</span>
+        <a href="/payout-close/privacy-policy/">{t.privacy}</a>
+        <a href="/payout-close/merchant-agreement/">{t.terms}</a>
+        <a href="mailto:erythreia@proton.me">{t.contact}</a>
       </footer>
     </div>
   </body>

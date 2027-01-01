@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { pack, demo } from "../../lib/home.mjs";
 import BankCheck from "../../components/BankCheck.astro";
 import "../../styles/product.css";
 ---
@@ -51,6 +52,7 @@ import "../../styles/product.css";
           <li>Download the <a href="#close-pack">six Close Pack files</a> in one ZIP.</li>
           <li>Preview available months and try the sample workbook.</li>
         </ul>
+        <p><a href={pack} rel="noreferrer">Try the sample ZIP</a></p>
       </article>
       <article class="card pro">
         <h3>Pro</h3>
@@ -62,6 +64,7 @@ import "../../styles/product.css";
           <li>Enter statement amounts on <strong>Bank check</strong> to calculate differences.</li>
           <li>See excluded payouts and next steps on <strong>Review</strong>.</li>
         </ul>
+        <p><a href="/payout-close/payout-close-sample.xlsx" download>Try the sample workbook</a></p>
       </article>
     </div>
     <div class="notice">
@@ -73,9 +76,11 @@ import "../../styles/product.css";
         Confirm the currency, reference and date before you count an entry as matched.
       </p>
       <p>
-        The download limit is <strong>500 payouts and 2,000 transactions</strong> across
-        the full history loaded from Shopify, even for a single month. If the history
-        exceeds either limit or the month you need is missing, stay on Free.
+        Both plans support up to <strong>500 payouts and 2,000 transactions</strong> across
+        the full history loaded from Shopify, even for a single month. If either limit is exceeded,
+        neither plan can produce a complete report. Use
+        <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details">Shopify’s own exports</a>.
+        If the month you need is missing, check again on Free before subscribing.
       </p>
       <p>
         If the month is available, choose <strong>View plans in Shopify</strong> to review
@@ -97,6 +102,14 @@ import "../../styles/product.css";
         Payout Close reads your Shopify data and leaves your orders and payouts unchanged.
       </p>
     </div>
+
+    <div class="actions">
+      <a class="button secondary" href={pack} rel="noreferrer">Download sample Close Pack (ZIP)</a>
+      <a class="text-link" href={demo} rel="noreferrer">Explore the demo</a>
+    </div>
+    <p>In this fictional example, the €19.45 payout exceeds the linked net of €18.45 by €1.00.
+      Open <code>exceptions.csv</code> first. Pending rows already appear in
+      <code>payout-transactions.csv</code>. Count each transaction only once.</p>
 
     <div class="file-list" role="list">
       <code role="listitem">README.txt</code>

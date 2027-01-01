@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PayoutExample from "./PayoutExample.astro";
+import { copy, demo, listing } from "../lib/home.mjs";
+import "../styles/product.css";
+
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<BaseLayout lang={lang} home title={t.title} description={t.description}>
+  <section class="hero product-hero introduction">
+    <div class="pitch">
+      <p class="kicker">Shopify Payments</p>
+      <h1>{t.heading}</h1>
+      <p class="lede">{t.intro}</p>
+      <div class="actions">
+        <a class="button primary" href={listing}>{t.start}<span aria-hidden="true">→</span></a>
+        <a class="text-link" href={demo} target="_blank" rel="noreferrer">{t.tryDemo} ↗</a>
+      </div>
+      <p class="fine-print">{t.trust}</p>
+    </div>
+    <PayoutExample lang={lang} />
+  </section>
+  <section class="section answers" aria-labelledby="questions">
+    <h2 id="questions">{t.more}</h2>
+    <div>
+      <details>
+        <summary>{t.limits}</summary>
+        <p>{t.limitText}</p>
+        <a href={`https://help.shopify.com/${lang}/manual/payments/shopify-payments/payouts/view-details`}>{t.native} ↗</a>
+      </details>
+      <details>
+        <summary>{t.free}</summary>
+        <p>{t.freeText}</p>
+        <a href="/guides/shopify-payments-payout-reconciliation/#differences" hreflang="en">{t.check}{lang !== "en" && " (EN)"} →</a>
+      </details>
+      <details>
+        <summary>{t.pro}</summary>
+        <p>{t.proText} <strong>{t.trial}</strong></p>
+        <a href="/payout-close/#plans" hreflang="en">{t.plans}{lang !== "en" && " (EN)"} →</a>
+      </details>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .introduction { padding-block: clamp(24px, 4vw, 58px) clamp(36px, 5vw, 70px); }
+  .pitch h1 { font-size: clamp(2.4rem, 4vw, 3.55rem); line-height: 1.04; letter-spacing: -.052em; }
+  .pitch .kicker { display: flex; align-items: center; gap: 10px; font-size: .94rem; }
+  .pitch .kicker::before { content: ""; height: 2px; width: 28px; background: currentColor; }
+  .pitch .button { background: #184db1; border-color: #184db1; gap: 14px; min-height: 48px; }
+  .pitch .button:hover { background: #103678; }
+  .pitch .button span { font-size: 1.2rem; }
+  .pitch .text-link { display: inline-flex; min-height: 44px; align-items: center; }
+  .pitch .text-link:hover { text-decoration: underline; }
+  .pitch .fine-print { margin-top: 12px; }
+  .answers { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(20px,5vw,72px); }
+  .answers h2 { text-wrap: balance; }
+  .answers details { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  .answers details + details { padding-top: 16px; }
+  .answers summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 580; min-height: 36px; }
+  .answers summary::-webkit-details-marker { display: none; }
+  .answers summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; }
+  .answers details[open] summary::after { content: "−"; }
+  .answers p { margin: 8px 0; }
+  .answers a { font-size: .93rem; }
+  @media (max-width: 880px) {
+    .introduction, .answers { grid-template-columns: minmax(0, 1fr); }
+    .pitch h1 { font-size: clamp(2rem, 7vw, 3rem); max-width: 22ch; text-wrap: pretty; }
+    .pitch .kicker { margin-bottom: 12px; }
+    .pitch .lede { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
+    .pitch .actions { margin-top: 16px; gap: 4px 16px; }
+    .pitch .button { width: auto; }
+    .pitch .fine-print { margin-top: 6px; }
+  }
+  @media (max-width: 560px) {
+    .introduction { padding-top: 14px; gap: 22px; }
+    .pitch .actions { justify-content: flex-start; }
+    .pitch .button { padding-inline: 14px; font-size: .91rem; gap: 8px; }
+    .pitch .text-link { font-size: .9rem; }
+  }
+</style>
