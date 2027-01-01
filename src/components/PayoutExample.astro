@@ -19,7 +19,7 @@ function euros(cents: number) {
   <label for="pro">{t.bank} <small>Pro</small></label>
 
   <figure class="free" id="shopify-example">
-    <figcaption><strong>{t.sample} 1</strong><span>{t.date} · EUR</span></figcaption>
+    <figcaption><strong>{t.sample} 1</strong> <span>{t.date} · EUR</span></figcaption>
     <dl>
       <div><dt>{t.charged}</dt><dd>{euros(2000)}</dd></div>
       <div><dt>{t.fees}</dt><dd>{euros(-55)}</dd></div>
@@ -35,7 +35,7 @@ function euros(cents: number) {
   </figure>
 
   <figure class="pro" id="bank-example">
-    <figcaption><strong>{t.sample} 2</strong><span>{t.bankDate} · EUR</span></figcaption>
+    <figcaption><strong>{t.sample} 2</strong> <span>{t.bankDate} · EUR</span></figcaption>
     <dl>
       <div><dt>{t.charged}</dt><dd>{euros(113500)}</dd></div>
       <div><dt>{t.fees}</dt><dd>{euros(-2594)}</dd></div>

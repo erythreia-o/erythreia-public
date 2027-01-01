@@ -203,7 +203,8 @@ for (const page of ["index.html", "payout-close/index.html", guidePath, bankGuid
   const html = await readFile(path.join(dist, page), "utf8");
   const required = ['href="/' + sample + '"', 'href="https://apps.shopify.com/payout-close"'];
   if (page === "payout-close/index.html") {
-    required.push('id="plans"', "neither plan can produce a complete report", "Count each transaction only once", 'id="sample"', 'id="close-pack"', "14-day free trial", "$19 USD", "500 payouts and 2,000 transactions");
+    required.push('id="tutorial"', 'href="' + demo + '"', 'href="/guides/shopify-payments-payout-reconciliation/#workflow"',
+      'id="plans"',  "neither plan can produce a complete report", "Count each transaction only once", 'id="sample"', 'id="close-pack"', "14-day free trial", "$19 USD", "500 payouts and 2,000 transactions");
   } else {
     required.push('href="/payout-close/#plans"');
   }
